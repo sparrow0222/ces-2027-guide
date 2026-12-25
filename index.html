@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CES 2027 Field Guide — Big Tech &amp; Physical AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#F7F7F5',
+            ink: '#111113',
+            cobalt: '#0052FF',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      background-color: #F7F7F5;
+      color: #111113;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .logo-frame {
+      background: #FFFFFF;
+      border: 1px solid #E5E5E0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .hairline {
+      border-color: #E5E5E0;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans selection:bg-cobalt/15 selection:text-cobalt pb-20 md:pb-14">
+
+  <!-- ==================== 상단 헤더 (Las Vegas 현지시간 중심) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- 상단 타이틀 + 라스베가스 현지시간 -->
+      <div class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="px-2 py-1 bg-ink text-white font-mono text-[11px] font-bold tracking-wider rounded">
+            CES 2027
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink leading-snug">
+              Big Tech · Physical AI 참관 가이드
+            </h1>
+            <p class="text-xs text-zinc-500 mt-0.5 font-mono">
+              2027.01.04–09 · Las Vegas, NV · 전 일정 라스베가스 현지시간(PST) 기준
+            </p>
+          </div>
+        </div>
+
+        <!-- 라스베가스 현지시간 단일 시계 + D-Day/진행 상태 -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 border hairline bg-paper/70 rounded-lg px-3.5 py-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
+                Las Vegas Local
+              </span>
+              <span id="lv-tz-badge" class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-zinc-200/80 text-zinc-700">
+                PST · UTC-8
+              </span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="lv-clock-time" class="font-mono text-lg sm:text-xl font-bold text-ink tabular-nums tracking-tight">
+                --:--:--
+              </span>
+              <span id="lv-clock-date" class="font-mono text-xs text-zinc-500 tabular-nums">
+                ----.--.--
+              </span>
+            </div>
+          </div>
+          <div class="h-8 w-px bg-zinc-200 hidden sm:block"></div>
+          <div class="text-right">
+            <div id="lv-event-status" class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold px-2 py-1 rounded bg-white border hairline text-ink">
+              --
+            </div>
+            <button onclick="switchTab('checklist')" class="mt-1 flex items-center justify-end gap-1.5 text-[11px] text-zinc-500 hover:text-cobalt transition w-full">
+              <span>체크</span>
+              <span id="header-progress-text" class="font-mono font-semibold text-ink tabular-nums">0/19</span>
+              <span class="w-12 h-1.5 bg-zinc-200 rounded-full overflow-hidden inline-block">
+                <span id="header-progress-bar" class="block h-full bg-cobalt transition-all duration-300" style="width:0%"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 데스크톱 탭 네비게이션 -->
+      <nav class="hidden md:flex items-center gap-1 -mb-px overflow-x-auto no-scrollbar" aria-label="주요 메뉴">
+        <button data-tab="mustsee" onclick="switchTab('mustsee')" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2 whitespace-nowrap"></button>
+        <button data-tab="schedule" onclick="switchTab('schedule')" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2 whitespace-nowrap"></button>
+        <button data-tab="booths" onclick="switchTab('booths')" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2 whitespace-nowrap"></button>
+        <button data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2 whitespace-nowrap"></button>
+        <button data-tab="guide" onclick="switchTab('guide')" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2 whitespace-nowrap"></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 모바일 하단 고정 네비게이션 -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t hairline" aria-label="모바일 메뉴">
+    <div class="grid grid-cols-5 px-1 py-1.5">
+      <button data-tab="mustsee" onclick="switchTab('mustsee')" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-md transition"></button>
+      <button data-tab="schedule" onclick="switchTab('schedule')" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-md transition"></button>
+      <button data-tab="booths" onclick="switchTab('booths')" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-md transition"></button>
+      <button data-tab="checklist" onclick="switchTab('checklist')" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-md transition"></button>
+      <button data-tab="guide" onclick="switchTab('guide')" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-md transition"></button>
+    </div>
+  </nav>
+
+  <!-- ==================== 메인 콘텐츠 ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== 탭 1: 필수 참관 기업 (Big Tech & Physical AI) ==================== -->
+    <section id="tab-mustsee" class="tab-content space-y-6">
+      <!-- 상단 필터 및 참가 방식 요약 -->
+      <div class="bg-white border hairline rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-cobalt">
+              Curated Watchlist · 2027
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">
+              빅테크 · 피지컬 AI · 글로벌 대기업 필수 참관 리스트
+            </h2>
+          </div>
+          <!-- 참가 형태 범례 -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-600">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>공개 부스
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt"></span>키노트·발표
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span>프라이빗 스위트
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-red-600"></span>공식 미참가
+            </span>
+          </div>
+        </div>
+
+        <!-- 그룹 필터 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t hairline">
+          <div id="mustsee-group-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          <label class="inline-flex items-center gap-2 text-xs text-zinc-600 cursor-pointer select-none shrink-0">
+            <input type="checkbox" id="mustsee-public-only" class="rounded border-zinc-300 text-cobalt focus:ring-cobalt" />
+            <span>공개 부스·발표만 보기</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 필수 참관 그룹 컨테이너 -->
+      <div id="mustsee-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== 탭 2: 날짜별 일정 (LV 현지시간) ==================== -->
+    <section id="tab-schedule" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="day-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs font-mono text-zinc-500 bg-white border hairline px-2.5 py-1.5 rounded-lg">
+            기준 시각: 미국 라스베가스 현지 (PST)
+          </span>
+          <button id="btn-jump-today" onclick="jumpToLasVegasToday()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-cobalt text-white hover:bg-blue-700 transition">
+            오늘 일정
+          </button>
+        </div>
+      </div>
+
+      <div id="schedule-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== 탭 3: 전체 부스 & 권역별 동선 ==================== -->
+    <section id="tab-booths" class="tab-content hidden space-y-6">
+      <div class="bg-white border hairline rounded-xl p-4 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <span id="search-icon-slot" class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"></span>
+            <input
+              type="text"
+              id="booth-search"
+              placeholder="기업명, 부스 번호, 핵심 기술 검색 (NVIDIA, 24141, 휴머노이드, AWS...)"
+              class="w-full bg-paper border hairline focus:border-cobalt focus:bg-white rounded-lg pl-9 pr-3 py-2 text-sm text-ink placeholder-zinc-400 outline-none transition"
+            />
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            <label class="inline-flex items-center gap-1.5 text-xs text-zinc-600 cursor-pointer select-none">
+              <input type="checkbox" id="booth-hide-private" class="rounded border-zinc-300 text-cobalt focus:ring-cobalt" />
+              <span>공개 부스만</span>
+            </label>
+            <div class="flex items-center gap-2 bg-paper border hairline rounded-lg px-3 py-1.5">
+              <span class="text-xs text-zinc-500">방문</span>
+              <span id="booth-visited-count" class="font-mono text-xs font-bold text-ink tabular-nums">0 / 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t hairline">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-[11px] font-mono text-zinc-400 uppercase shrink-0 w-10">분야</span>
+            <div id="booth-category-filters" class="flex items-center gap-1.5"></div>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-[11px] font-mono text-zinc-400 uppercase shrink-0 w-10">권역</span>
+            <div id="booth-zone-filters" class="flex items-center gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 부스 목록 -->
+      <div id="booth-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+      <!-- 권역별 로고 동선 요약 -->
+      <div class="pt-6 border-t hairline space-y-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="text-base font-bold text-ink">전시장 권역별 묶음 동선</h2>
+          <span class="text-xs text-zinc-500 font-mono">LVCC Hall별 이동 분리 주의</span>
+        </div>
+        <div id="zone-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 탭 4: 현장 체크리스트 ==================== -->
+    <section id="tab-checklist" class="tab-content hidden space-y-4">
+      <div class="bg-white border hairline rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">현장 체크리스트</h2>
+            <p class="text-xs text-zinc-500 mt-0.5 font-mono">라스베가스 현지시간(PST) 기준 · 완료 상태 및 메모 자동 저장</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-reset-checklist" onclick="handleResetClick()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border hairline text-zinc-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition">
+              체크 초기화
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-zinc-500 font-medium">진행률</span>
+            <span id="checklist-progress-label" class="font-mono font-bold text-ink tabular-nums">0 / 19 (0%)</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5" id="checklist-filter-bar">
+          <button onclick="setChecklistFilter('all')" data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition"></button>
+          <button onclick="setChecklistFilter('todo')" data-cfilter="todo" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition"></button>
+          <button onclick="setChecklistFilter('done')" data-cfilter="done" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition"></button>
+        </div>
+      </div>
+
+      <div id="checklist-container" class="bg-white border hairline rounded-xl divide-y divide-zinc-200/80 overflow-hidden"></div>
+    </section>
+
+    <!-- ==================== 탭 5: 관람 전략 & 공식 링크 ==================== -->
+    <section id="tab-guide" class="tab-content hidden space-y-7">
+      <!-- 1. 3대 관찰 영역 (기업 로고 포함) -->
+      <div class="space-y-3">
+        <h2 class="text-base font-bold text-ink">3대 핵심 관찰 영역</h2>
+        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 2. 글로벌 B2B Sales / AI 사업개발 질문 4가지 -->
+      <div class="space-y-3">
+        <h2 class="text-base font-bold text-ink">현장 B2B · 사업개발 핵심 질문</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white border hairline rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono text-xs font-bold text-cobalt bg-blue-50 border border-blue-100 px-2 py-1 rounded">01</span>
+            <div>
+              <h3 class="text-sm font-bold text-ink">해외 고객 확보 전략</h3>
+              <p class="text-xs text-zinc-600 mt-1 leading-relaxed">북미·유럽 엔터프라이즈 고객을 어떤 채널과 PoC 프로세스로 확보하는가</p>
+            </div>
+          </div>
+          <div class="bg-white border hairline rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono text-xs font-bold text-cobalt bg-blue-50 border border-blue-100 px-2 py-1 rounded">02</span>
+            <div>
+              <h3 class="text-sm font-bold text-ink">현지 파트너십 구조</h3>
+              <p class="text-xs text-zinc-600 mt-1 leading-relaxed">SI, 하드웨어 제조사, 클라우드 벤더와의 기술·영업 협업 방식은 무엇인가</p>
+            </div>
+          </div>
+          <div class="bg-white border hairline rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono text-xs font-bold text-cobalt bg-blue-50 border border-blue-100 px-2 py-1 rounded">03</span>
+            <div>
+              <h3 class="text-sm font-bold text-ink">글로벌 유통 및 채널 구조</h3>
+              <p class="text-xs text-zinc-600 mt-1 leading-relaxed">직접 영업(Direct) 비중과 현지 리셀러·총판의 마진·지원 체계는 어떠한가</p>
+            </div>
+          </div>
+          <div class="bg-white border hairline rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono text-xs font-bold text-cobalt bg-blue-50 border border-blue-100 px-2 py-1 rounded">04</span>
+            <div>
+              <h3 class="text-sm font-bold text-ink">AI 도입 및 ROI 실증 사례</h3>
+              <p class="text-xs text-zinc-600 mt-1 leading-relaxed">제조·물류 현장에서 비용 절감과 생산성 향상(ROI)을 어떤 지표로 입증했는가</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 공식 링크 -->
+      <div class="space-y-3">
+        <h2 class="text-base font-bold text-ink">공식 확인 사이트</h2>
+        <div id="official-links-grid" class="bg-white border hairline rounded-xl divide-y divide-zinc-200/80 overflow-hidden"></div>
+      </div>
+
+      <!-- 4. 현장 참고사항 & 표기 기준 -->
+      <div class="bg-white border hairline rounded-xl p-4 sm:p-5 space-y-4">
+        <h2 class="text-sm font-bold text-ink uppercase tracking-wide font-mono">Field Notes &amp; Status Legend</h2>
+        <ul class="space-y-2 text-xs text-zinc-600 list-disc pl-4 leading-relaxed">
+          <li>
+            <strong class="text-ink">NVIDIA 1/6(수) 11:10 PST 발표 반영:</strong> NVIDIA 공식 발표 <em>Physical AI From Concept to Production</em>은 <strong>Fontainebleau 4층 Azure Ballroom (Discovery Stage)</strong>에서 Qualcomm 키노트(10:40–11:05) 직후 이어서 진행됩니다. NVIDIA 전시는 같은 건물의 <strong>Cobalt Ballroom</strong>입니다.
+          </li>
+          <li>
+            <strong class="text-ink">빅테크 프라이빗 스위트 안내:</strong> Google, Microsoft, Meta, Boston Dynamics 등은 LVCC 일반 공개 부스 대신 Wynn Encore · ARIA 등의 초청 전용 스위트와 파트너 부스 중심으로 운영합니다. Apple은 공식 미참가입니다.
+          </li>
+          <li>
+            <strong class="text-ink">부스 번호 현장 재확인:</strong> 모든 부스 번호는 CES 2027 공식 디렉터리 및 프리뷰 보고서 기준이며, 방문 직전 공식 Exhibitor Directory에서 최종 위치를 확인하세요.
+          </li>
+        </ul>
+        <div class="pt-3 border-t hairline grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="bg-paper rounded-lg p-2.5 border hairline">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>확정 / 공개 부스
+            </span>
+            <p class="text-[11px] text-zinc-500 mt-1">공식 일정·전시 위치 확인</p>
+          </div>
+          <div class="bg-paper rounded-lg p-2.5 border hairline">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-cobalt">
+              <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>핵심 / 방문 추천
+            </span>
+            <p class="text-[11px] text-zinc-500 mt-1">우선 관람 대상 세션·부스</p>
+          </div>
+          <div class="bg-paper rounded-lg p-2.5 border hairline">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-amber-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>프라이빗 / 미디어
+            </span>
+            <p class="text-[11px] text-zinc-500 mt-1">초청·미디어 패스 조건 확인</p>
+          </div>
+          <div class="bg-paper rounded-lg p-2.5 border hairline">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-red-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>시간 겹침 / 미참가
+            </span>
+            <p class="text-[11px] text-zinc-500 mt-1">동선 조율 또는 공식 불참</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 미니멀 토스트 -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden bg-ink text-white text-xs font-medium px-3.5 py-2.5 rounded-lg shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 미니멀 SVG 아이콘 (이모지 완전 제거)
+    // =========================================================================
+    const ICONS = {
+      star: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      calendar: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+      mapPin: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      checkSquare: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+      compass: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      search: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+      arrowUpRight: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`,
+      check: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      pinSm: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      clockSm: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    };
+
+    // =========================================================================
+    // 2. 기업 브랜드 로고 레지스트리 (Simple Icons SVG + 공식 도메인 아이콘 + 폴백)
+    // =========================================================================
+    const INLINE_BRAND_SVGS = {
+      google: `<svg viewBox="0 0 24 24" class="w-full h-full"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`,
+      microsoft: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect x="2" y="2" width="9.2" height="9.2" fill="#F25022"/><rect x="12.8" y="2" width="9.2" height="9.2" fill="#7FBA00"/><rect x="2" y="12.8" width="9.2" height="9.2" fill="#00A4EF"/><rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#FFB900"/></svg>`,
+      ey: `<svg viewBox="0 0 32 32" class="w-full h-full"><polygon points="3,9 29,3 29,7.5 3,11.5" fill="#FFE600"/><text x="4" y="27" font-family="Inter,sans-serif" font-weight="800" font-size="14" fill="#111113">EY</text></svg>`,
+      ces: `<svg viewBox="0 0 36 36" class="w-full h-full"><rect width="36" height="36" rx="4" fill="#111113"/><text x="18" y="22.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="12" letter-spacing="0.5" fill="#FFFFFF">CES</text></svg>`,
+      cta: `<svg viewBox="0 0 36 36" class="w-full h-full"><rect width="36" height="36" rx="4" fill="#0052FF"/><text x="18" y="22.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.5" fill="#FFFFFF">CTA</text></svg>`,
+    };
+
+    const BRANDS = {
+      // Big Tech
+      nvidia: { name: 'NVIDIA', domain: 'nvidia.com', simpleIcon: 'nvidia/76B900', color: '#76B900', abbr: 'NV' },
+      google: { name: 'Google', domain: 'google.com', inlineSvg: 'google', color: '#4285F4', abbr: 'G' },
+      waymo: { name: 'Waymo', domain: 'waymo.com', color: '#00A878', abbr: 'W' },
+      apple: { name: 'Apple', domain: 'apple.com', simpleIcon: 'apple/111113', color: '#111113', abbr: 'AP' },
+      microsoft: { name: 'Microsoft', domain: 'microsoft.com', inlineSvg: 'microsoft', color: '#00A4EF', abbr: 'MS' },
+      amazon: { name: 'Amazon / AWS', domain: 'amazon.com', color: '#FF9900', abbr: 'AWS' },
+      meta: { name: 'Meta', domain: 'meta.com', simpleIcon: 'meta/0081FB', color: '#0081FB', abbr: 'M' },
+      qualcomm: { name: 'Qualcomm', domain: 'qualcomm.com', color: '#3253DC', abbr: 'QC' },
+      amd: { name: 'AMD', domain: 'amd.com', simpleIcon: 'amd/111113', color: '#111113', abbr: 'AMD' },
+      intel: { name: 'Intel', domain: 'intel.com', simpleIcon: 'intel/0071C5', color: '#0071C5', abbr: 'IN' },
+
+      // Korean & Global Physical AI / Conglomerates
+      samsung: { name: 'Samsung Electronics', domain: 'samsung.com', color: '#1428A0', abbr: 'SM' },
+      lg: { name: 'LG Electronics', domain: 'lg.com', simpleIcon: 'lg/A50034', color: '#A50034', abbr: 'LG' },
+      hyundai: { name: 'Hyundai Motor Group', domain: 'hyundai.com', simpleIcon: 'hyundai/002C5F', color: '#002C5F', abbr: 'HY' },
+      hyundaimobis: { name: 'Hyundai Mobis', domain: 'mobis.com', simpleIcon: 'hyundai/002C5F', color: '#002C5F', abbr: 'HM' },
+      bostondynamics: { name: 'Boston Dynamics', domain: 'bostondynamics.com', color: '#009CDE', abbr: 'BD' },
+      agility: { name: 'Agility Robotics', domain: 'agilityrobotics.com', color: '#1E293B', abbr: 'AG' },
+      unitree: { name: 'Unitree Robotics', domain: 'unitree.com', color: '#0EA5E9', abbr: 'UT' },
+      agibot: { name: 'AgiBot', domain: 'agibot.com', color: '#2563EB', abbr: 'AB' },
+      galbot: { name: 'Galbot', domain: 'galbot.com', color: '#4F46E5', abbr: 'GB' },
+      hesai: { name: 'Hesai', domain: 'hesaitech.com', color: '#0284C7', abbr: 'HS' },
+      wirobotics: { name: 'WIRobotics', domain: 'wirobotics.com', color: '#0F766E', abbr: 'WI' },
+      serverobotics: { name: 'Serve Robotics', domain: 'serverobotics.com', color: '#16A34A', abbr: 'SR' },
+
+      // Global Industrial / Mobility Giants
+      siemens: { name: 'Siemens', domain: 'siemens.com', color: '#009999', abbr: 'SI' },
+      bosch: { name: 'Bosch', domain: 'bosch.com', color: '#EA0016', abbr: 'BS' },
+      caterpillar: { name: 'Caterpillar', domain: 'cat.com', simpleIcon: 'caterpillar/111113', bg: '#FFCD11', color: '#111113', abbr: 'CAT' },
+      johndeere: { name: 'John Deere', domain: 'deere.com', simpleIcon: 'johndeere/367C2B', color: '#367C2B', abbr: 'JD' },
+      sony: { name: 'Sony', domain: 'sony.com', simpleIcon: 'sony/111113', color: '#111113', abbr: 'SN' },
+      honda: { name: 'Honda', domain: 'honda.com', simpleIcon: 'honda/CC0000', color: '#CC0000', abbr: 'HD' },
+      lenovo: { name: 'Lenovo', domain: 'lenovo.com', color: '#E2231A', abbr: 'LN' },
+      hitachi: { name: 'Hitachi', domain: 'hitachi.com', color: '#E60027', abbr: 'HT' },
+
+      // Semiconductors / Platform / Cloud / Enterprise
+      mediatek: { name: 'MediaTek', domain: 'mediatek.com', simpleIcon: 'mediatek/F58220', color: '#F58220', abbr: 'MT' },
+      nxp: { name: 'NXP', domain: 'nxp.com', color: '#F59E0B', abbr: 'NXP' },
+      skhynix: { name: 'SK hynix', domain: 'skhynix.com', color: '#EA002C', abbr: 'SK' },
+      micron: { name: 'Micron', domain: 'micron.com', color: '#0077C8', abbr: 'MU' },
+      marvell: { name: 'Marvell', domain: 'marvell.com', color: '#C8102E', abbr: 'MV' },
+      kneron: { name: 'Kneron', domain: 'kneron.com', color: '#2563EB', abbr: 'KN' },
+      aizip: { name: 'Aizip', domain: 'aizip.ai', color: '#0D9488', abbr: 'AZ' },
+      tiinyai: { name: 'Tiiny AI', domain: 'tiiny.ai', color: '#4338CA', abbr: 'TI' },
+      gigabyte: { name: 'GIGABYTE', domain: 'gigabyte.com', color: '#0068B7', abbr: 'GB' },
+      alibabacloud: { name: 'Alibaba Cloud', domain: 'alibabacloud.com', simpleIcon: 'alibabacloud/FF6A00', color: '#FF6A00', abbr: 'AC' },
+      maumai: { name: 'Maum.AI', domain: 'maum.ai', color: '#2563EB', abbr: 'MA' },
+      thales: { name: 'Thales', domain: 'thalesgroup.com', color: '#242A75', abbr: 'TH' },
+      redhat: { name: 'Red Hat', domain: 'redhat.com', simpleIcon: 'redhat/EE0000', color: '#EE0000', abbr: 'RH' },
+      accenture: { name: 'Accenture', domain: 'accenture.com', simpleIcon: 'accenture/A100FF', color: '#A100FF', abbr: 'ACN' },
+      soundhound: { name: 'SoundHound AI', domain: 'soundhound.com', color: '#111113', abbr: 'SH' },
+      cerence: { name: 'Cerence AI', domain: 'cerence.com', color: '#0066CC', abbr: 'CR' },
+      synopsys: { name: 'Synopsys', domain: 'synopsys.com', color: '#5A2A82', abbr: 'SN' },
+      plaud: { name: 'PLAUD', domain: 'plaud.ai', color: '#111113', abbr: 'PL' },
+
+      // Schedule / Media / Orgs
+      ey: { name: 'EY', domain: 'ey.com', inlineSvg: 'ey', color: '#111113', abbr: 'EY' },
+      zebra: { name: 'Zebra Technologies', domain: 'zebra.com', color: '#111113', abbr: 'ZB' },
+      wpp: { name: 'WPP', domain: 'wpp.com', color: '#001E62', abbr: 'WPP' },
+      taketwo: { name: 'Take-Two Interactive', domain: 'take2games.com', color: '#111113', abbr: 'T2' },
+      wmg: { name: 'Warner Music Group', domain: 'wmg.com', color: '#0052FF', abbr: 'WMG' },
+      hisense: { name: 'Hisense', domain: 'hisense.com', color: '#00AAA6', abbr: 'HI' },
+      brunswick: { name: 'Brunswick', domain: 'brunswick.com', color: '#003865', abbr: 'BR' },
+      showstoppers: { name: 'Showstoppers', domain: 'showstoppers.com', color: '#E11D48', abbr: 'SS' },
+      ces: { name: 'CES', domain: 'ces.tech', inlineSvg: 'ces', color: '#111113', abbr: 'CES' },
+      cta: { name: 'CTA', domain: 'cta.tech', inlineSvg: 'cta', color: '#0052FF', abbr: 'CTA' },
+    };
+
+    // 이미지 로딩 실패 또는 저해상도(16x16 기본 지구본) 감지 시 깔끔한 모노그램 폴백
+    window.handleLogoLoad = function(img) {
+      if (img.dataset.tier === 'google' && img.naturalWidth <= 16 && img.naturalHeight <= 16) {
+        window.handleLogoError(img);
+      }
+    };
+
+    window.handleLogoError = function(img) {
+      const domain = img.dataset.domain;
+      const tier = img.dataset.tier;
+      const abbr = img.dataset.abbr || 'AI';
+      const color = img.dataset.color || '#111113';
+
+      if (tier === 'simple' && domain) {
+        img.dataset.tier = 'google';
+        img.src = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+        return;
+      }
+      if (tier === 'google' && domain) {
+        img.dataset.tier = 'ddg';
+        img.src = `https://icons.duckduckgo.com/ip3/${domain}.ico`;
+        return;
+      }
+      const parent = img.parentElement;
+      if (parent) {
+        parent.innerHTML = `<span class="font-mono font-bold tracking-tight select-none" style="color:${color};font-size:${parent.dataset.fallbackSize || '11px'}">${abbr}</span>`;
+        parent.style.backgroundColor = '#F4F4F2';
+      }
+    };
+
+    function renderBrandLogo(brandKey, size = 'md') {
+      const b = BRANDS[brandKey] || { name: brandKey, color: '#111113', abbr: String(brandKey).slice(0, 2).toUpperCase() };
+      const sizeMap = {
+        xs: { box: 'w-5 h-5 rounded p-0.5', text: '8px' },
+        sm: { box: 'w-7 h-7 rounded-md p-1', text: '9px' },
+        md: { box: 'w-9 h-9 rounded-lg p-1.5', text: '11px' },
+        lg: { box: 'w-11 h-11 rounded-lg p-2', text: '12px' },
+      };
+      const cfg = sizeMap[size] || sizeMap.md;
+
+      if (b.inlineSvg && INLINE_BRAND_SVGS[b.inlineSvg]) {
+        return `<span class="logo-frame ${cfg.box}" title="${b.name}">${INLINE_BRAND_SVGS[b.inlineSvg]}</span>`;
+      }
+
+      let src = '';
+      let tier = 'google';
+      if (b.simpleIcon) {
+        src = `https://cdn.simpleicons.org/${b.simpleIcon}`;
+        tier = 'simple';
+      } else if (b.domain) {
+        src = `https://www.google.com/s2/favicons?domain=${b.domain}&sz=128`;
+        tier = 'google';
+      } else {
+        return `<span class="logo-frame ${cfg.box}" style="background:#F4F4F2" title="${b.name}"><span class="font-mono font-bold" style="color:${b.color};font-size:${cfg.text}">${b.abbr}</span></span>`;
+      }
+
+      const bgStyle = b.bg ? `style="background:${b.bg};border-color:${b.bg}"` : '';
+
+      return `
+        <span class="logo-frame ${cfg.box}" ${bgStyle} data-fallback-size="${cfg.text}" title="${b.name}">
+          <img
+            src="${src}"
+            alt="${b.name} logo"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            data-tier="${tier}"
+            data-domain="${b.domain || ''}"
+            data-abbr="${b.abbr}"
+            data-color="${b.color}"
+            onload="handleLogoLoad(this)"
+            onerror="handleLogoError(this)"
+          />
+        </span>
+      `;
+    }
+
+    function renderBrandLogoPair(keys, size = 'md') {
+      if (!Array.isArray(keys)) return renderBrandLogo(keys, size);
+      if (keys.length === 1) return renderBrandLogo(keys[0], size);
+      return `<div class="inline-flex items-center -space-x-2 shrink-0">${keys.slice(0, 2).map(k => renderBrandLogo(k, size)).join('')}</div>`;
+    }
+
+    // =========================================================================
+    // 3. 필수 참관 기업 데이터 (Big Tech + Physical AI + 글로벌 대기업)
+    // =========================================================================
+    const MUST_SEE_GROUPS = [
+      {
+        id: 'bigtech',
+        title: '글로벌 빅테크 (Big Tech)',
+        subtitle: 'AI 플랫폼·클라우드·반도체 주도 기업. 공개 부스와 프라이빗 스위트 구분 필수.',
+        items: [
+          {
+            boothId: 'b10', brand: 'nvidia', name: 'NVIDIA', country: 'US',
+            access: 'public_talk', accessLabel: '전시 + 발표',
+            location: 'Fontainebleau Cobalt Ballroom',
+            talk: '1/6(수) 11:10 PST · Fontainebleau Azure Ballroom (Physical AI From Concept to Production)',
+            talkDay: '2027-01-06',
+            focus: 'Isaac, Omniverse, Cosmos, GR00T, Jetson Thor — Physical AI 표준 OS',
+            mapQuery: 'Fontainebleau Las Vegas'
+          },
+          {
+            boothId: 'b35', brand: 'amazon', name: 'Amazon / AWS', country: 'US',
+            access: 'public_talk', accessLabel: '공개 부스 + 발표',
+            location: 'LVCC West Hall #3901 (Automotive) · Fontainebleau Foundry',
+            talk: '1/7(목) 10:20–10:50 PST · Fontainebleau (The Physical AI Full Stack)',
+            talkDay: '2027-01-07',
+            focus: 'Agentic·Physical AI 클라우드-엣지 풀스택, 차량용 AI, Alexa 생태계',
+            mapQuery: 'Las Vegas Convention Center West Hall'
+          },
+          {
+            boothId: 'b39', brand: ['google', 'waymo'], name: 'Google · Waymo', country: 'US',
+            access: 'talk_private', accessLabel: '키노트 + 프라이빗',
+            location: 'Waymo: Venetian Palazzo / Google: Wynn Encore Suites',
+            talk: '1/5(화) 18:30–19:45 PST · Waymo Co-CEO 키노트 (Venetian Level 5)',
+            talkDay: '2027-01-05',
+            focus: 'Waymo 자율주행·로보택시, Google Gemini · Android Automotive 파트너 생태계',
+            mapQuery: 'The Venetian Resort Las Vegas'
+          },
+          {
+            boothId: 'b1', brand: 'qualcomm', name: 'Qualcomm', country: 'US',
+            access: 'public_talk', accessLabel: '공개 부스 + 키노트',
+            location: 'LVCC West Hall #4901',
+            talk: '1/6(수) 10:40–11:05 PST · CEO CES Foundry 키노트 (Fontainebleau)',
+            talkDay: '2027-01-06',
+            focus: 'Dragonwing IQ10 로봇 AI, 온디바이스 Physical AI · 엣지 컴퓨팅',
+            mapQuery: 'Las Vegas Convention Center West Hall'
+          },
+          {
+            boothId: 'b11', brand: 'amd', name: 'AMD', country: 'US',
+            access: 'public_talk', accessLabel: '공개 부스 + 프레스',
+            location: 'LVCC Central Plaza #CP719',
+            talk: '1/5(화) 10:00–10:45 PST · Press Conference (Mandalay Bay)',
+            talkDay: '2027-01-05',
+            focus: '데이터센터 AI GPU, 차세대 AI PC 프로세서',
+            mapQuery: 'Las Vegas Convention Center Central Plaza'
+          },
+          {
+            boothId: 'b12', brand: 'intel', name: 'Intel', country: 'US',
+            access: 'public', accessLabel: '전시 + 프레스',
+            location: 'Venetian Level 4 (복수 위치)',
+            talk: '1/5(화) 미디어 데이 프레스 행사',
+            focus: '차세대 AI PC(Nova Lake), 엣지·산업용 컴퓨팅',
+            mapQuery: 'The Venetian Resort Las Vegas'
+          },
+          {
+            boothId: 'b40', brand: 'microsoft', name: 'Microsoft', country: 'US',
+            access: 'private', accessLabel: '프라이빗 · 파트너 부스',
+            location: '공개 LVCC 부스 없음 (프라이빗 스위트 운영)',
+            talk: '파트너 부스(Vueron 등) 내 Copilot·자율주행 인지 파이프라인 시연 확인',
+            focus: '엔터프라이즈 AI, Windows AI PC, 로보틱스 클라우드 파이프라인',
+            mapQuery: 'Las Vegas Convention Center'
+          },
+          {
+            boothId: 'b41', brand: 'meta', name: 'Meta', country: 'US',
+            access: 'private', accessLabel: '프라이빗 · C Space',
+            location: '공개 LVCC 부스 없음 (ARIA / Venetian 프라이빗 미팅)',
+            talk: '비공개 파트너 미팅 중심 운영',
+            focus: 'Spatial AI, MR·스마트글래스 하드웨어 파트너십',
+            mapQuery: 'ARIA Resort & Casino Las Vegas'
+          },
+          {
+            boothId: 'b42', brand: 'apple', name: 'Apple', country: 'US',
+            access: 'absent', accessLabel: '공식 미참가',
+            location: 'CES 공식 부스 및 키노트 없음',
+            talk: '전통적 CES 공식 불참 — 전시장 내 Matter/Apple Home 파트너 제품으로 생태계 파악',
+            focus: '공식 부스 탐색에 시간 소모 방지 (서드파티 액세서리·스마트홈 연계 참고)',
+            mapQuery: 'Las Vegas Convention Center'
+          },
+        ]
+      },
+      {
+        id: 'physical_ai',
+        title: '피지컬 AI · 휴머노이드 핵심 기업',
+        subtitle: '국내 3대 그룹(삼성·현대/보스턴다이나믹스·LG)과 미국·중국 양산형 휴머노이드 선도 기업.',
+        items: [
+          {
+            boothId: 'b32', brand: 'samsung', name: '삼성전자 (Samsung)', country: 'KR',
+            access: 'public_talk', accessLabel: '공개 부스 + 발표',
+            location: 'LVCC Central Hall #24141 (C-Lab: Venetian #61315)',
+            talk: '1/4(월) 19:00–20:00 PST · The First Look 2027 (Wynn Latour Ballroom)',
+            talkDay: '2027-01-04',
+            focus: '자체 개발 휴머노이드(정밀 조작 기술), AI 스마트홈·디바이스 생태계',
+            mapQuery: 'Las Vegas Convention Center Central Hall'
+          },
+          {
+            boothId: 'b37', brand: ['bostondynamics', 'hyundai'], name: 'Boston Dynamics · 현대차그룹 / 모비스', country: 'US/KR',
+            access: 'public_private', accessLabel: 'West Hall + 스위트',
+            location: 'Kia/그룹: LVCC West Hall · 모비스: West Lv3 W317–W321 · BD: Wynn Suites',
+            talk: 'CTA Robotics Working Group 의장(Boston Dynamics) · 전동식 Atlas 및 로봇 액추에이터 생태계',
+            focus: 'Atlas 휴머노이드 상용화, PBV 물류 로봇, 현대모비스 로봇 핸드·액추에이터',
+            mapQuery: 'Las Vegas Convention Center West Hall'
+          },
+          {
+            boothId: 'b33', brand: 'lg', name: 'LG전자 (LG)', country: 'KR',
+            access: 'public_talk', accessLabel: '공개 부스 + 프레스',
+            location: 'LVCC Central Hall #21108',
+            talk: '1/5(화) 08:00–08:45 PST · Media Day (Mandalay Bay)',
+            talkDay: '2027-01-05',
+            focus: 'LG CLOiD 실용 로봇, AI 가전·스마트홈, LG이노텍 로봇 센서·액추에이터',
+            mapQuery: 'Las Vegas Convention Center Central Hall'
+          },
+          {
+            boothId: 'b2', brand: 'agility', name: 'Agility Robotics', country: 'US',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC West Hall #10502',
+            talk: '',
+            focus: 'Digit 5 — 물류·제조 현장 상용화 이족보행 휴머노이드',
+            mapQuery: 'Las Vegas Convention Center West Hall'
+          },
+          {
+            boothId: 'b6', brand: 'unitree', name: 'Unitree Robotics', country: 'CN',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC North Hall #13331',
+            talk: '',
+            focus: 'G1 · H1 양산형 휴머노이드 및 원가 혁신 사족보행 로봇',
+            mapQuery: 'Las Vegas Convention Center North Hall'
+          },
+          {
+            boothId: 'b5', brand: 'agibot', name: 'AgiBot', country: 'CN',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC North Hall #13322',
+            talk: '',
+            focus: '정밀 다관절 로봇 핸드 및 범용 임바디드 휴머노이드',
+            mapQuery: 'Las Vegas Convention Center North Hall'
+          },
+          {
+            boothId: 'b4', brand: 'galbot', name: 'Galbot', country: 'CN',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC North Hall #12516',
+            talk: '',
+            focus: '시뮬레이션 기반 학습형 휴머노이드',
+            mapQuery: 'Las Vegas Convention Center North Hall'
+          },
+          {
+            boothId: 'b9', brand: 'serverobotics', name: 'Serve Robotics', country: 'US',
+            access: 'public', accessLabel: '공개 전시',
+            location: 'Fontainebleau',
+            talk: '',
+            focus: '자율주행 라스트마일 도심 배달 로봇 (NVIDIA 인접)',
+            mapQuery: 'Fontainebleau Las Vegas'
+          },
+          {
+            boothId: 'b8', brand: 'wirobotics', name: 'WIRobotics', country: 'KR',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC South Hall 3 #40708',
+            talk: '',
+            focus: '초경량 보행 보조 · 웨어러블 Physical AI 로봇',
+            mapQuery: 'Las Vegas Convention Center South Hall'
+          },
+        ]
+      },
+      {
+        id: 'industrial_giants',
+        title: '글로벌 산업 · 모빌리티 대기업',
+        subtitle: '제조·중장비·농업·디바이스 현장에 Physical AI를 실제 수익화하는 해외 대기업.',
+        items: [
+          {
+            boothId: 'b3', brand: 'siemens', name: 'Siemens', country: 'DE',
+            access: 'public_talk', accessLabel: '공개 부스 + 프레스',
+            location: 'LVCC North Hall #11512 / #11914',
+            talk: '1/5(화) 11:00–11:45 PST · Press Conference (Mandalay Bay KL)',
+            talkDay: '2027-01-05',
+            focus: '산업용 AI, 디지털 트윈, 스마트팩토리 자동화',
+            mapQuery: 'Las Vegas Convention Center North Hall'
+          },
+          {
+            boothId: 'b34', brand: 'bosch', name: 'Bosch', country: 'DE',
+            access: 'public_talk', accessLabel: '공개 부스 + 프레스',
+            location: 'LVCC Central Hall #22307 (Central Plaza CP1500)',
+            talk: '1/5(화) 09:00–09:45 PST (Mandalay Bay) · 16:00 Show Floor Press (LVCC Central)',
+            talkDay: '2027-01-05',
+            focus: 'Physical AI, Bosch Rexroth 산업·휴머노이드 부품, 모빌리티 센서',
+            mapQuery: 'Las Vegas Convention Center Central Hall'
+          },
+          {
+            boothId: 'b36', brand: 'caterpillar', name: 'Caterpillar', country: 'US',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC West Hall #4600',
+            talk: '',
+            focus: '자율주행 건설 중장비, 야외 비정형 환경 Physical AI',
+            mapQuery: 'Las Vegas Convention Center West Hall'
+          },
+          {
+            boothId: 'b38', brand: 'johndeere', name: 'John Deere', country: 'US',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC West Hall #4919 / #5219',
+            talk: '',
+            focus: '자율주행 농기계·트랙터, 정밀 농업 Physical AI 상용화',
+            mapQuery: 'Las Vegas Convention Center West Hall'
+          },
+          {
+            boothId: 'b23', brand: 'hitachi', name: 'Hitachi', country: 'JP',
+            access: 'public', accessLabel: '공개 부스',
+            location: 'LVCC North Hall #11116',
+            talk: '',
+            focus: '산업용 데이터 플랫폼, 제조·인프라 현장 AI',
+            mapQuery: 'Las Vegas Convention Center North Hall'
+          },
+          {
+            boothId: 'b44', brand: 'lenovo', name: 'Lenovo', country: 'US/CN',
+            access: 'public_talk', accessLabel: '키노트 (Sphere)',
+            location: 'The Sphere (Venetian 연결 브리지)',
+            talk: '1/6(수) 17:00–18:30 PST · Lenovo Tech World @ CES',
+            talkDay: '2027-01-06',
+            focus: 'Hybrid AI, Human + AI 엔터프라이즈·AI 디바이스 전략',
+            mapQuery: 'Sphere Las Vegas'
+          },
+          {
+            boothId: 'b43', brand: ['sony', 'honda'], name: 'Sony · Honda (SHM)', country: 'JP',
+            access: 'private', accessLabel: '프라이빗 · 파트너',
+            location: 'CES 2027 독립 메인 부스 미운영 (프라이빗·파트너 중심)',
+            talk: '모빌리티(Afeela) 및 공간 센싱 파트너 전시 참고',
+            focus: 'Physical AI용 고성능 이미지 센서, 소프트웨어 중심 모빌리티',
+            mapQuery: 'Las Vegas Convention Center'
+          },
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. 날짜별 일정 데이터 (전 일정 미국 라스베가스 현지시간 PST 기준)
+    // =========================================================================
+    const SCHEDULE_DATA = [
+      {
+        dayId: '2027-01-04',
+        shortLabel: '1/4 (월)',
+        theme: 'AI 기술 트렌드 · 삼성전자 The First Look',
+        notice: '미디어 데이 일정은 등록 미디어 대상이므로 일반 참관객 입장 조건을 사전 확인하세요. 삼성 휴머노이드 공개는 업계 보도 기준이며 공식 행사 설명에는 미명시 상태입니다.',
+        events: [
+          { start: '13:00', end: '15:00', brand: 'showstoppers', company: 'Showstoppers', title: '신제품 발표 행사', location: 'Mandalay Bay, Oceanside F', focus: 'AI 신제품', badges: ['미디어'] },
+          { start: '15:00', end: '15:45', brand: 'cta', company: 'CTA', title: 'CES 2027 Tech Trends to Watch', location: 'Mandalay Bay, Oceanside C', focus: 'AI·로보틱스 트렌드', badges: ['확정'] },
+          { start: '16:00', end: '19:00', brand: 'ces', company: 'CES Unveiled', title: '신기술 사전 공개', location: 'Mandalay Bay, Shoreline Exhibit Hall', focus: '스타트업·AI·로봇', badges: ['확정'] },
+          { start: '19:00', end: '20:00', brand: 'samsung', company: '삼성전자', title: 'The First Look 2027', location: 'Wynn, Latour Ballroom', focus: 'AI 생태계·스마트홈·로봇', badges: ['핵심', '휴머노이드 미확정'] }
+        ]
+      },
+      {
+        dayId: '2027-01-05',
+        shortLabel: '1/5 (화)',
+        theme: 'AI 반도체 · 산업 AI · Waymo 자율주행 키노트',
+        notice: '오전 프레스 행사는 미디어 전용입니다. 일반 전시장 개방은 1/6(수)부터입니다. 핵심 관람: Bosch, AMD, Siemens, Waymo.',
+        events: [
+          { start: '08:00', end: '08:45', brand: 'lg', company: 'LG전자', title: 'Media Day Press Conference', location: 'Mandalay Bay, South Seas ABE', focus: 'AI 가전·LG CLOiD 로봇', badges: ['미디어'] },
+          { start: '09:00', end: '09:45', brand: 'bosch', company: 'Bosch', title: 'Press Conference', location: 'Mandalay Bay, Banyan ABCD', focus: '산업 AI·센서·로봇', badges: ['핵심', '미디어'] },
+          { start: '10:00', end: '10:45', brand: 'amd', company: 'AMD', title: 'Press Conference', location: 'Mandalay Bay, South Seas FIJ', focus: 'AI 반도체·GPU', badges: ['핵심', '미디어'] },
+          { start: '11:00', end: '11:45', brand: 'siemens', company: 'Siemens', title: 'Press Conference', location: 'Mandalay Bay, KL', focus: '산업용 AI·스마트팩토리', badges: ['핵심', '미디어'] },
+          { start: '14:00', end: '14:45', brand: 'brunswick', company: 'Brunswick', title: 'Press Conference', location: 'LVCC, West Hall', focus: '자율 시스템', badges: ['미디어'] },
+          { start: '15:00', end: '15:45', brand: 'hisense', company: 'Hisense', title: 'Press Conference', location: 'LVCC, Central Hall', focus: 'AI 디스플레이', badges: ['미디어'] },
+          { start: '16:00', end: '16:45', brand: 'bosch', company: 'Bosch', title: 'Show Floor Press Conference', location: 'LVCC, Central Hall', focus: '산업 기술·Physical AI', badges: ['미디어'] },
+          { start: '18:30', end: '19:45', brand: 'waymo', company: 'Waymo', title: 'Keynote (Co-CEO Tekedra Mawakana)', location: 'Venetian, Level 5, Palazzo Ballroom', focus: '자율주행·로보택시', badges: ['핵심', '확정'] }
+        ]
+      },
+      {
+        dayId: '2027-01-06',
+        shortLabel: '1/6 (수)',
+        theme: '전시장 개막 · Qualcomm · NVIDIA Physical AI · Lenovo',
+        notice: 'Fontainebleau Azure Ballroom에서 Qualcomm(10:40) 직후 NVIDIA(11:10) 발표가 이어집니다. 같은 시간대 WPP(11:00, ARIA)와는 이동 동선이 겹치므로 Physical AI 중심이라면 Fontainebleau 체류를 권장합니다.',
+        events: [
+          { start: '08:30', end: '10:00', brand: ['wmg', 'cta'], company: 'Warner Music Group · CTA', title: 'State of the Industry Address & CEO Keynote', location: 'Venetian, Level 5, Palazzo Ballroom', focus: 'AI와 콘텐츠 산업', badges: ['확정'] },
+          { start: '10:40', end: '11:05', brand: 'qualcomm', company: 'Qualcomm', title: 'CES Foundry Keynote: Everything Becomes Intelligent', location: 'Fontainebleau, Level 4, Azure Ballroom', focus: 'Physical AI·엣지 컴퓨팅', badges: ['핵심', '확정'] },
+          { start: '11:00', end: '11:40', brand: 'wpp', company: 'WPP', title: 'C Space Keynote', location: 'ARIA, Level 2, Mariposa 5', focus: 'AI·데이터·기업 전략', badges: ['시간 겹침'] },
+          { start: '11:10', end: '11:50', brand: 'nvidia', company: 'NVIDIA', title: 'Physical AI From Concept to Production', location: 'Fontainebleau, Level 4, Azure Ballroom (Discovery Stage)', focus: 'Physical AI·Isaac·GR00T·로봇 양산', badges: ['핵심', '확정', '시간 겹침'] },
+          { start: '17:00', end: '18:30', brand: 'lenovo', company: 'Lenovo', title: 'Tech World @ CES', location: 'Sphere (Venetian 연결)', focus: 'Hybrid AI·Human + AI', badges: ['핵심', '확정'] }
+        ]
+      },
+      {
+        dayId: '2027-01-07',
+        shortLabel: '1/7 (목)',
+        theme: 'Physical AI 풀스택 · AI 수익화 및 ROI',
+        notice: 'Fontainebleau CES Foundry에서 Physical AI 풀스택(AWS·DEEPX·Kawasaki)과 AI 수익모델·ROI 세션이 집중됩니다. 10:20 시간대 세션은 관심 트랙에 맞춰 선택하세요.',
+        events: [
+          { start: '10:00', end: '10:40', brand: 'taketwo', company: 'Take-Two Interactive', title: 'C Space Keynote', location: 'ARIA, Mariposa 5', focus: 'AI·인터랙티브 콘텐츠', badges: ['확정'] },
+          { start: '10:20', end: '10:50', brand: 'amazon', company: 'AWS · DEEPX · Kawasaki', title: 'The Physical AI Full Stack: Silicon to Real-World Devices', location: 'Fontainebleau, Level 4, Azure Ballroom', focus: 'Physical AI 풀스택·클라우드·로봇', badges: ['핵심', '확정', '시간 겹침'] },
+          { start: '10:20', end: '10:50', brand: 'zebra', company: 'Zebra Technologies', title: 'The Autonomous Frontline', location: 'Fontainebleau', focus: 'Agentic AI·현장 자동화', badges: ['추천', '시간 겹침'] },
+          { start: '12:30', end: '13:00', brand: 'ey', company: 'EY', title: 'Beyond Tokens: The Real Cost of AI', location: 'Fontainebleau', focus: 'AI 도입 비용·ROI', badges: ['추천', '확정'] },
+          { start: '16:30', end: '17:00', brand: 'ces', company: 'CES Foundry', title: 'After the Sale: Monetizing AI', location: 'Fontainebleau', focus: 'AI 비즈니스 모델', badges: ['추천', '확정'] }
+        ]
+      },
+      {
+        dayId: '2027-01-08',
+        shortLabel: '1/8 (금)',
+        theme: '핵심 기업 부스 집중 투어 · 스타트업 · B2B 미팅',
+        notice: '오전 LVCC North/West Hall(로봇·반도체·중장비) → 오후 Central Hall(삼성·LG·Bosch) 및 Fontainebleau(NVIDIA) 또는 Venetian(Eureka Park) 순으로 권역 동선을 묶으세요.',
+        events: [
+          { start: '부스 투어', end: '', brand: ['nvidia', 'qualcomm'], company: 'NVIDIA · Qualcomm · AWS', title: 'AI 플랫폼 · 로봇 AI · 차량용 클라우드 부스', location: 'Fontainebleau / LVCC West Hall (#4901, #3901)', focus: 'AI 플랫폼·Physical AI', badges: ['방문 추천'] },
+          { start: '부스 투어', end: '', brand: ['samsung', 'lg'], company: '삼성전자 · LG전자 · Bosch', title: '휴머노이드 · CLOiD · 산업 자동화 대형 부스', location: 'LVCC Central Hall (#24141, #21108, #22307)', focus: '휴머노이드·스마트홈·산업 AI', badges: ['핵심'] },
+          { start: '부스 투어', end: '', brand: ['siemens', 'unitree'], company: 'Siemens · Hitachi · Unitree · AgiBot · Galbot', title: '산업용 AI · 디지털 트윈 · 휴머노이드 집결존', location: 'LVCC North Hall', focus: 'Physical AI·산업 AI', badges: ['방문 추천'] },
+          { start: '부스 투어', end: '', brand: ['caterpillar', 'johndeere'], company: 'Caterpillar · John Deere · Agility · Hyundai/Kia', title: '자율주행 중장비 · 농기계 · 물류 휴머노이드', location: 'LVCC West Hall (#4600, #4919, #10502)', focus: '야외·물류 Physical AI', badges: ['방문 추천'] },
+          { start: '부스 투어', end: '', brand: ['maumai', 'kneron'], company: 'Maum.AI · Kneron · SoundHound · Cerence', title: '엣지 AI 반도체 · 음성 AI · 솔루션 부스', location: 'LVCC North Hall / West Hall', focus: '엣지 AI·음성 AI', badges: ['방문 추천'] },
+          { start: '스타트업', end: '', brand: 'ces', company: 'Eureka Park 참가기업', title: '글로벌 AI 스타트업 및 신규 사업모델 탐색', location: 'Venetian Expo, Hall G', focus: 'AI 스타트업·B2B 네트워킹', badges: ['방문 추천'] }
+        ]
+      },
+      {
+        dayId: '2027-01-09',
+        shortLabel: '1/9 (토)',
+        theme: 'AI 실무 워크플로우 · 참관 마무리',
+        notice: 'CES 마지막 날 오전 실무 적용 세션으로 현장 인사이트를 정리합니다.',
+        events: [
+          { start: '09:00', end: '12:00', brand: 'ces', company: 'CES', title: 'AI at Work: Build an AI Workflow for Your Own Job', location: 'LVCC North Hall', focus: 'AI 업무 자동화', badges: ['확정'] },
+          { start: '09:00', end: '12:00', brand: 'ces', company: 'CES', title: 'AI Solutions Design: From Idea to Implementation', location: 'LVCC North Hall', focus: 'AI 솔루션 설계', badges: ['확정'] }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. 전체 부스 디렉터리 데이터 (기존 31개 + 신규 빅테크/대기업 12개 = 43개)
+    // =========================================================================
+    const BOOTHS_DATA = [
+      // Physical AI · 로봇 · 대형 가전/모빌리티
+      { id: 'b10', brand: 'nvidia', company: 'NVIDIA', country: 'US', hall: 'Fontainebleau', zone: 'Fontainebleau', booth: 'Cobalt Ballroom', access: 'public', categories: ['빅테크', 'AI 반도체·플랫폼', 'Physical AI·로봇'], tech: 'Isaac · Omniverse · Cosmos · GR00T · Jetson Thor', note: 'LVCC와 별도 동선 (1/6 11:10 발표 동일 건물)' },
+      { id: 'b32', brand: 'samsung', company: 'Samsung Electronics', country: 'KR', hall: 'LVCC Central Hall', zone: 'LVCC Central', booth: '24141', access: 'public', categories: ['빅테크', 'Physical AI·로봇'], tech: '자체 개발 휴머노이드(정밀 조작) · AI 생태계', note: 'C-Lab: Venetian #61315 · First Look: Wynn' },
+      { id: 'b33', brand: 'lg', company: 'LG Electronics', country: 'KR', hall: 'LVCC Central Hall', zone: 'LVCC Central', booth: '21108', access: 'public', categories: ['Physical AI·로봇', '산업·기업 AI'], tech: 'LG CLOiD 실용 로봇 · AI 스마트홈 · 로봇 부품', note: '' },
+      { id: 'b37', brand: ['bostondynamics', 'hyundai'], company: 'Hyundai / Boston Dynamics', country: 'KR/US', hall: 'LVCC West Hall / Wynn', zone: 'LVCC West Hall', booth: 'West Hall · W317–321', access: 'public', categories: ['Physical AI·로봇', '산업·기업 AI'], tech: 'Atlas 휴머노이드 · PBV 물류로봇 · 모비스 액추에이터', note: '모비스(W317–321) 및 Boston Dynamics(Wynn)는 초청/파트너' },
+      { id: 'b35', brand: 'amazon', company: 'Amazon / AWS', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '3901', access: 'public', categories: ['빅테크', 'AI 반도체·플랫폼'], tech: 'Amazon for Automotive · Physical/Agentic AI 클라우드', note: '1/7 10:20 CES Foundry(Fontainebleau) 세션 참여' },
+      { id: 'b1', brand: 'qualcomm', company: 'Qualcomm', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '4901', access: 'public', categories: ['빅테크', 'Physical AI·로봇', 'AI 반도체·플랫폼'], tech: 'Dragonwing IQ10 로봇 AI · 엣지 AI', note: '' },
+      { id: 'b34', brand: 'bosch', company: 'Bosch', country: 'DE', hall: 'LVCC Central Hall', zone: 'LVCC Central', booth: '22307 / CP1500', access: 'public', categories: ['Physical AI·로봇', '산업·기업 AI'], tech: 'Physical AI · Bosch Rexroth 로봇 부품 · 센서', note: '' },
+      { id: 'b3', brand: 'siemens', company: 'Siemens', country: 'DE', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '11512 / 11914', access: 'public', categories: ['Physical AI·로봇', '산업·기업 AI'], tech: '산업용 AI · 디지털 트윈 · 스마트팩토리', note: '' },
+      { id: 'b36', brand: 'caterpillar', company: 'Caterpillar', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '4600', access: 'public', categories: ['Physical AI·로봇', '산업·기업 AI'], tech: '자율주행 중장비 · 야외 건설 Physical AI', note: '' },
+      { id: 'b38', brand: 'johndeere', company: 'John Deere', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '4919 / 5219', access: 'public', categories: ['Physical AI·로봇', '산업·기업 AI'], tech: '자율주행 트랙터 · 정밀 농업 Physical AI', note: '' },
+      { id: 'b2', brand: 'agility', company: 'Agility Robotics', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '10502', access: 'public', categories: ['Physical AI·로봇'], tech: 'Digit 5 물류·제조 휴머노이드', note: '' },
+      { id: 'b6', brand: 'unitree', company: 'Unitree Robotics', country: 'CN', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '13331', access: 'public', categories: ['Physical AI·로봇'], tech: 'G1 · H1 양산형 휴머노이드', note: '' },
+      { id: 'b5', brand: 'agibot', company: 'AgiBot', country: 'CN', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '13322', access: 'public', categories: ['Physical AI·로봇'], tech: '정밀 로봇 손 · 휴머노이드', note: '' },
+      { id: 'b4', brand: 'galbot', company: 'Galbot', country: 'CN', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '12516', access: 'public', categories: ['Physical AI·로봇'], tech: '학습형 휴머노이드', note: '' },
+      { id: 'b7', brand: 'hesai', company: 'Hesai', country: 'CN', hall: 'LVCC South Hall 3', zone: 'LVCC South Hall 3', booth: '40032', access: 'public', categories: ['Physical AI·로봇'], tech: 'LiDAR · 공간 인식 센서', note: '' },
+      { id: 'b8', brand: 'wirobotics', company: 'WIRobotics', country: 'KR', hall: 'LVCC South Hall 3', zone: 'LVCC South Hall 3', booth: '40708', access: 'public', categories: ['Physical AI·로봇'], tech: '보행 보조 · 웨어러블 로봇', note: '' },
+      { id: 'b9', brand: 'serverobotics', company: 'Serve Robotics', country: 'US', hall: 'Fontainebleau', zone: 'Fontainebleau', booth: 'Fontainebleau 전시', access: 'public', categories: ['Physical AI·로봇'], tech: '자율주행 배달 로봇', note: '' },
+
+      // AI 반도체 · 플랫폼 · SW
+      { id: 'b11', brand: 'amd', company: 'AMD', country: 'US', hall: 'LVCC Central Plaza', zone: 'LVCC Central', booth: 'CP719', access: 'public', categories: ['빅테크', 'AI 반도체·플랫폼'], tech: 'GPU · AI 반도체 · AI PC', note: '' },
+      { id: 'b12', brand: 'intel', company: 'Intel', country: 'US', hall: 'Venetian', zone: 'Venetian', booth: 'Level 4 (복수 위치)', access: 'public', categories: ['빅테크', 'AI 반도체·플랫폼'], tech: 'AI PC (Nova Lake) · 반도체', note: '' },
+      { id: 'b13', brand: 'mediatek', company: 'MediaTek', country: 'TW', hall: 'LVCC Central Hall', zone: 'LVCC Central', booth: '23017', access: 'public', categories: ['AI 반도체·플랫폼'], tech: 'AI 프로세서', note: '' },
+      { id: 'b14', brand: 'nxp', company: 'NXP', country: 'NL', hall: 'LVCC Central Plaza', zone: 'LVCC Central', booth: 'CP136', access: 'public', categories: ['AI 반도체·플랫폼'], tech: '엣지 AI · 자동차 반도체', note: '' },
+      { id: 'b15', brand: 'skhynix', company: 'SK hynix', country: 'KR', hall: 'Venetian', zone: 'Venetian', booth: 'Ballroom D', access: 'public', categories: ['AI 반도체·플랫폼'], tech: 'HBM · AI 메모리', note: '' },
+      { id: 'b16', brand: 'micron', company: 'Micron', country: 'US', hall: 'Venetian', zone: 'Venetian', booth: 'Venetian Tower', access: 'public', categories: ['AI 반도체·플랫폼'], tech: '메모리 · AI 데이터센터', note: '' },
+      { id: 'b17', brand: 'marvell', company: 'Marvell', country: 'US', hall: 'Venetian', zone: 'Venetian', booth: 'Level 3', access: 'public', categories: ['AI 반도체·플랫폼'], tech: '데이터센터 · 네트워크 실리콘', note: '' },
+      { id: 'b18', brand: 'kneron', company: 'Kneron', country: 'US', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '12131', access: 'public', categories: ['AI 반도체·플랫폼'], tech: '엣지 AI 반도체', note: '' },
+      { id: 'b19', brand: 'aizip', company: 'Aizip', country: 'US', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '12106', access: 'public', categories: ['AI 반도체·플랫폼'], tech: '초소형 엣지 AI 모델', note: '' },
+      { id: 'b20', brand: 'tiinyai', company: 'Tiiny AI', country: 'US', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '10735', access: 'public', categories: ['AI 반도체·플랫폼'], tech: '온디바이스 AI', note: '' },
+      { id: 'b21', brand: 'gigabyte', company: 'GIGABYTE', country: 'TW', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '11502', access: 'public', categories: ['AI 반도체·플랫폼'], tech: 'AI 서버 · 컴퓨팅 인프라', note: '' },
+      { id: 'b22', brand: 'alibabacloud', company: 'Alibaba Cloud', country: 'CN', hall: 'LVCC Central Hall', zone: 'LVCC Central', booth: '24635', access: 'public', categories: ['빅테크', 'AI 반도체·플랫폼'], tech: '클라우드 AI', note: '' },
+
+      // 산업용 · 기업용 AI · 데이터
+      { id: 'b23', brand: 'hitachi', company: 'Hitachi', country: 'JP', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '11116', access: 'public', categories: ['산업·기업 AI'], tech: '산업 데이터 · 현장 AI', note: '' },
+      { id: 'b24', brand: 'maumai', company: 'Maum.AI', country: 'KR', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '13131', access: 'public', categories: ['산업·기업 AI'], tech: 'AI 솔루션 · 음성 AI', note: '' },
+      { id: 'b25', brand: 'thales', company: 'Thales', country: 'FR', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '14338', access: 'public', categories: ['산업·기업 AI'], tech: 'AI 보안 · 사이버보안', note: '' },
+      { id: 'b26', brand: 'redhat', company: 'Red Hat', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '4777', access: 'public', categories: ['산업·기업 AI'], tech: 'AI 인프라 · 오픈소스', note: '' },
+      { id: 'b27', brand: 'accenture', company: 'Accenture', country: 'IE', hall: 'Venetian', zone: 'Venetian', booth: 'Ballroom F', access: 'public', categories: ['산업·기업 AI'], tech: '기업 AI 전환 컨설팅', note: '' },
+      { id: 'b28', brand: 'soundhound', company: 'SoundHound AI', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '6409', access: 'public', categories: ['산업·기업 AI'], tech: '대화형 음성 AI', note: '' },
+      { id: 'b29', brand: 'cerence', company: 'Cerence AI', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '6829', access: 'public', categories: ['산업·기업 AI'], tech: '자동차 음성 AI', note: '' },
+      { id: 'b30', brand: 'synopsys', company: 'Synopsys', country: 'US', hall: 'LVCC West Hall', zone: 'LVCC West Hall', booth: '6601', access: 'public', categories: ['AI 반도체·플랫폼', '산업·기업 AI'], tech: 'AI 반도체 설계 (EDA)', note: '' },
+      { id: 'b31', brand: 'plaud', company: 'PLAUD', country: 'US', hall: 'LVCC North Hall', zone: 'LVCC North Hall', booth: '13315', access: 'public', categories: ['산업·기업 AI'], tech: 'AI 기록 · 업무 자동화', note: '' },
+      { id: 'b44', brand: 'lenovo', company: 'Lenovo', country: 'US/CN', hall: 'The Sphere (Venetian 연결)', zone: 'Venetian', booth: 'Tech World Keynote', access: 'public', categories: ['빅테크', '산업·기업 AI'], tech: 'Hybrid AI · Human + AI 엔터프라이즈·디바이스', note: '1/6(수) 17:00–18:30 PST The Sphere 대형 키노트' },
+
+      // 프라이빗 스위트 / 공식 미참가 (빅테크 참고용)
+      { id: 'b39', brand: ['google', 'waymo'], company: 'Google · Waymo', country: 'US', hall: 'Wynn Encore / Venetian', zone: '프라이빗·기타', booth: 'Private Suites / Keynote', access: 'private', categories: ['빅테크', 'Physical AI·로봇'], tech: 'Waymo 자율주행 키노트 · Google Gemini / Android Auto', note: 'Google은 Wynn 프라이빗 스위트 운영 (공개 LVCC 부스 없음)' },
+      { id: 'b40', brand: 'microsoft', company: 'Microsoft', country: 'US', hall: 'Private Suites', zone: '프라이빗·기타', booth: 'Invitation Only', access: 'private', categories: ['빅테크', '산업·기업 AI'], tech: 'Copilot · Windows AI PC · 파트너 부스 연동', note: '공개 LVCC 부스 없음 — 파트너 부스에서 연동 시연 확인' },
+      { id: 'b41', brand: 'meta', company: 'Meta', country: 'US', hall: 'ARIA / Venetian', zone: '프라이빗·기타', booth: 'Private Suites', access: 'private', categories: ['빅테크'], tech: 'Spatial AI · MR 하드웨어 파트너십', note: '공개 LVCC 부스 없음 (C Space 비공개 미팅)' },
+      { id: 'b43', brand: ['sony', 'honda'], company: 'Sony · Honda (SHM)', country: 'JP', hall: 'Private / Partner', zone: '프라이빗·기타', booth: 'Partner Config', access: 'private', categories: ['Physical AI·로봇', '산업·기업 AI'], tech: '공간 센싱 · Afeela 모빌리티 AI', note: 'CES 2027 독립 메인 공개 부스 미운영' },
+      { id: 'b42', brand: 'apple', company: 'Apple', country: 'US', hall: '공식 미참가', zone: '프라이빗·기타', booth: 'No CES Booth', access: 'absent', categories: ['빅테크'], tech: 'CES 공식 미참가 (Matter/액세서리 생태계만 간접 확인)', note: '전시장 내 Apple 공식 부스 없음' },
+    ];
+
+    const ZONE_SUMMARY = [
+      {
+        zone: 'LVCC North Hall',
+        subtitle: '휴머노이드 · 산업 AI 핵심',
+        mapQuery: 'Las Vegas Convention Center North Hall',
+        brands: ['siemens', 'hitachi', 'unitree', 'agibot', 'galbot', 'maumai', 'kneron', 'thales', 'plaud']
+      },
+      {
+        zone: 'LVCC West Hall',
+        subtitle: '자율주행 · 중장비 · 로봇 AI',
+        mapQuery: 'Las Vegas Convention Center West Hall',
+        brands: ['amazon', 'qualcomm', 'caterpillar', 'johndeere', 'agility', 'hyundai', 'redhat', 'soundhound', 'synopsys']
+      },
+      {
+        zone: 'LVCC Central Hall',
+        subtitle: '삼성 · LG · Bosch · 반도체',
+        mapQuery: 'Las Vegas Convention Center Central Hall',
+        brands: ['samsung', 'lg', 'bosch', 'amd', 'mediatek', 'nxp', 'alibabacloud']
+      },
+      {
+        zone: 'LVCC South Hall 3',
+        subtitle: 'LiDAR · 웨어러블 로봇',
+        mapQuery: 'Las Vegas Convention Center South Hall',
+        brands: ['hesai', 'wirobotics']
+      },
+      {
+        zone: 'Fontainebleau',
+        subtitle: 'NVIDIA · CES Foundry 집중',
+        mapQuery: 'Fontainebleau Las Vegas',
+        brands: ['nvidia', 'qualcomm', 'amazon', 'serverobotics', 'ey', 'zebra']
+      },
+      {
+        zone: 'Venetian',
+        subtitle: '반도체 · Waymo · Eureka Park',
+        mapQuery: 'The Venetian Resort Las Vegas',
+        brands: ['waymo', 'intel', 'skhynix', 'micron', 'marvell', 'accenture', 'ces']
+      },
+      {
+        zone: 'Wynn / Encore',
+        subtitle: '삼성 First Look · 빅테크 스위트',
+        mapQuery: 'Wynn Las Vegas',
+        brands: ['samsung', 'google', 'bostondynamics']
+      },
+      {
+        zone: 'Mandalay Bay',
+        subtitle: '미디어 데이 프레스 집중',
+        mapQuery: 'Mandalay Bay Convention Center Las Vegas',
+        brands: ['lg', 'bosch', 'amd', 'siemens', 'cta', 'ces']
+      }
+    ];
+
+    const CHECKLIST_DATA = [
+      { id: 'c1', date: '01/04 · 15:00 PST', brand: 'cta', company: 'CTA', title: 'Tech Trends to Watch', sub: 'Mandalay Bay Oceanside C · AI 트렌드' },
+      { id: 'c2', date: '01/04 · 16:00 PST', brand: 'ces', company: 'CES', title: 'CES Unveiled', sub: 'Mandalay Bay Shoreline · AI 스타트업' },
+      { id: 'c3', date: '01/04 · 19:00 PST', brand: 'samsung', company: 'Samsung', title: 'The First Look 2027', sub: 'Wynn Latour Ballroom · AI 생태계·휴머노이드' },
+      { id: 'c4', date: '01/05 · 08:00 PST', brand: 'lg', company: 'LG', title: 'Media Day', sub: 'Mandalay Bay South Seas · AI 가전·CLOiD' },
+      { id: 'c5', date: '01/05 · 09:00 PST', brand: 'bosch', company: 'Bosch', title: 'Press Conference', sub: 'Mandalay Bay Banyan · 산업 AI·Physical AI' },
+      { id: 'c6', date: '01/05 · 10:00 PST', brand: 'amd', company: 'AMD', title: 'Press Conference', sub: 'Mandalay Bay South Seas · AI 반도체' },
+      { id: 'c7', date: '01/05 · 11:00 PST', brand: 'siemens', company: 'Siemens', title: 'Press Conference', sub: 'Mandalay Bay KL · 스마트팩토리' },
+      { id: 'c8', date: '01/05 · 18:30 PST', brand: 'waymo', company: 'Waymo', title: 'Keynote', sub: 'Venetian Palazzo Ballroom · 자율주행' },
+      { id: 'c9', date: '01/06 · 08:30 PST', brand: ['wmg', 'cta'], company: 'CTA / WMG', title: 'Industry Address & Keynote', sub: 'Venetian Palazzo Ballroom · AI 산업' },
+      { id: 'c10', date: '01/06 · 10:40 PST', brand: 'qualcomm', company: 'Qualcomm', title: 'CES Foundry Keynote', sub: 'Fontainebleau Azure Ballroom · Physical AI' },
+      { id: 'c18', date: '01/06 · 11:10 PST', brand: 'nvidia', company: 'NVIDIA', title: 'Physical AI From Concept to Production', sub: 'Fontainebleau Azure Ballroom · 로봇 양산·Isaac' },
+      { id: 'c11', date: '01/06 · 11:00 PST', brand: 'wpp', company: 'WPP', title: 'C Space Keynote (시간 겹침 선택)', sub: 'ARIA Mariposa 5 · 기업 AI' },
+      { id: 'c12', date: '01/06 · 17:00 PST', brand: 'lenovo', company: 'Lenovo', title: 'Tech World', sub: 'Sphere · Hybrid AI' },
+      { id: 'c19', date: '01/07 · 10:20 PST', brand: 'amazon', company: 'AWS / DEEPX', title: 'The Physical AI Full Stack', sub: 'Fontainebleau Azure Ballroom · 실리콘-디바이스' },
+      { id: 'c13', date: '01/07 · 10:20 PST', brand: 'zebra', company: 'Zebra Technologies', title: 'Autonomous Frontline', sub: 'Fontainebleau · 현장 Agentic AI' },
+      { id: 'c14', date: '01/07 · 12:30 PST', brand: 'ey', company: 'EY', title: 'Beyond Tokens', sub: 'Fontainebleau · AI 도입 비용·ROI' },
+      { id: 'c15', date: '01/07 · 16:30 PST', brand: 'ces', company: 'CES Foundry', title: 'After the Sale', sub: 'Fontainebleau · AI 수익모델' },
+      { id: 'c16', date: '01/08 · 09:00 PST', brand: ['samsung', 'unitree'], company: '핵심 기업 부스', title: '빅테크 · 피지컬 AI 부스 투어 & B2B 미팅', sub: 'LVCC / Fontainebleau · 핵심 부스 집중 방문' },
+      { id: 'c17', date: '01/09 · 09:00 PST', brand: 'ces', company: 'CES', title: 'AI at Work / AI Solutions Design', sub: 'LVCC North Hall · AI 실무 워크플로우' }
+    ];
+
+    const OBSERVATION_PILLARS = [
+      {
+        num: '01',
+        title: 'AI Infrastructure & Big Tech',
+        question: 'AI를 구동하는 컴퓨팅·클라우드·엣지 표준은 무엇인가?',
+        brands: ['nvidia', 'amazon', 'amd', 'intel', 'qualcomm', 'google']
+      },
+      {
+        num: '02',
+        title: 'Physical AI & Humanoids',
+        question: 'AI가 실제 공장·물류·가정에서 물리적 작업을 수행할 수 있는가?',
+        brands: ['samsung', 'bostondynamics', 'lg', 'agility', 'unitree', 'agibot', 'galbot']
+      },
+      {
+        num: '03',
+        title: 'Industrial & Enterprise AI',
+        question: '글로벌 대기업은 AI를 현장에 어떻게 도입하고 수익화하는가?',
+        brands: ['siemens', 'bosch', 'caterpillar', 'johndeere', 'hitachi', 'accenture']
+      }
+    ];
+
+    const OFFICIAL_LINKS = [
+      { title: '전체 기업 부스 검색', sub: 'CES Exhibitor Directory', url: 'https://exhibitors.ces.tech/8_0/index.cfm' },
+      { title: '날짜별 행사 및 발표', sub: 'CES Official Schedule', url: 'https://www.ces.tech/schedule/' },
+      { title: 'CEO 기조연설', sub: 'CES Keynotes', url: 'https://www.ces.tech/attend/keynotes/' },
+      { title: '미디어 데이', sub: 'Media Days Schedule', url: 'https://www.ces.tech/media-guides/media-days' },
+      { title: 'AI 핵심 기업·부스 PDF', sub: 'CES AI Trends to Watch', url: 'https://www.ces.tech/media/t5cjuely/ces-2027-trends-to-watch-ai.pdf#page=1' },
+      { title: 'Physical AI 기업 분석 PDF', sub: 'EY CES 2027 Preview Report', url: 'https://www.ey.com/content/dam/ey-unified-site/ey-com/ko-kr/publication/2026/kr-ey-insight-report-ey-ces-2027-preview-full-report.pdf#page=54' }
+    ];
+
+    // =========================================================================
+    // 6. 상태 관리 (localStorage)
+    // =========================================================================
+    let activeTab = 'mustsee';
+    let selectedMustSeeGroup = 'all';
+    let mustSeePublicOnly = false;
+    let selectedDay = 'all';
+    let selectedBoothCategory = '전체';
+    let selectedBoothZone = '전체 권역';
+    let boothSearchQuery = '';
+    let boothHidePrivate = false;
+    let checklistFilter = 'all';
+    let resetArmed = false;
+    let resetArmTimer = null;
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    let visitedBooths = loadStorage('ces2027_visited_booths', {});
+    let checklistChecked = loadStorage('ces2027_checklist_checked', {});
+    let checklistNotes = loadStorage('ces2027_checklist_notes', {});
+
+    // =========================================================================
+    // 7. 미국 라스베가스 현지시간 (America/Los_Angeles) 엔진
+    // =========================================================================
+    const LV_TZ = 'America/Los_Angeles';
+
+    function getLasVegasParts(now = new Date()) {
+      const dtf = new Intl.DateTimeFormat('en-US', {
+        timeZone: LV_TZ,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+        timeZoneName: 'short'
+      });
+      const parts = {};
+      for (const p of dtf.formatToParts(now)) {
+        parts[p.type] = p.value;
+      }
+      const hour = parts.hour === '24' ? '00' : parts.hour;
+      const weekdayMap = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' };
+      const tzName = parts.timeZoneName || 'PST';
+      const utcOffset = tzName === 'PDT' ? 'UTC-7' : 'UTC-8';
+
+      return {
+        year: Number(parts.year),
+        month: Number(parts.month),
+        day: Number(parts.day),
+        isoDate: `${parts.year}-${parts.month}-${parts.day}`,
+        displayDate: `${parts.year}.${parts.month}.${parts.day} (${weekdayMap[parts.weekday] || parts.weekday})`,
+        displayTime: `${hour}:${parts.minute}:${parts.second}`,
+        minutesOfDay: Number(hour) * 60 + Number(parts.minute),
+        tzName,
+        utcOffset
+      };
+    }
+
+    let lastRenderedLvMinuteKey = '';
+
+    function updateLasVegasClock() {
+      const lv = getLasVegasParts(new Date());
+      document.getElementById('lv-tz-badge').textContent = `${lv.tzName} · ${lv.utcOffset}`;
+      document.getElementById('lv-clock-time').textContent = lv.displayTime;
+      document.getElementById('lv-clock-date').textContent = lv.displayDate;
+
+      // CES 2027 날짜 계산 (LV 현지 날짜 기준: 2027-01-04 ~ 2027-01-09)
+      const lvMidnightUtc = Date.UTC(lv.year, lv.month - 1, lv.day);
+      const mediaStartUtc = Date.UTC(2027, 0, 4);
+      const showEndUtc = Date.UTC(2027, 0, 9);
+      const diffDays = Math.round((mediaStartUtc - lvMidnightUtc) / 86400000);
+
+      const statusEl = document.getElementById('lv-event-status');
+      const jumpBtn = document.getElementById('btn-jump-today');
+
+      if (lvMidnightUtc < mediaStartUtc) {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span><span>개막 D-${diffDays}</span>`;
+        jumpBtn.classList.add('hidden');
+      } else if (lvMidnightUtc <= showEndUtc) {
+        const dayNum = Math.round((lvMidnightUtc - mediaStartUtc) / 86400000) + 1;
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 live-dot"></span><span class="text-emerald-700">LIVE · Day ${dayNum}</span>`;
+        jumpBtn.classList.remove('hidden');
+      } else {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span><span class="text-zinc-500">행사 종료</span>`;
+        jumpBtn.classList.add('hidden');
+      }
+
+      // 날짜 변경 또는 CES 진행 중 분 단위 변경 시 일정 라이브 상태 갱신
+      const minuteKey = `${lv.isoDate}_${lv.minutesOfDay}`;
+      if (minuteKey !== lastRenderedLvMinuteKey) {
+        const dateChanged = !lastRenderedLvMinuteKey.startsWith(lv.isoDate);
+        lastRenderedLvMinuteKey = minuteKey;
+        if (dateChanged) renderDayFilters();
+        if (dateChanged || (lvMidnightUtc >= mediaStartUtc && lvMidnightUtc <= showEndUtc)) {
+          renderSchedule();
+        }
+      }
+    }
+
+    function parseHHMM(str) {
+      if (!str || !/^\d{2}:\d{2}$/.test(str)) return null;
+      const [h, m] = str.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function getEventLiveStatus(dayId, startStr, endStr) {
+      const lv = getLasVegasParts(new Date());
+      if (lv.isoDate !== dayId) return null;
+      const s = parseHHMM(startStr);
+      const e = parseHHMM(endStr);
+      if (s === null) return null;
+      const endMin = e !== null ? e : s + 60;
+      if (lv.minutesOfDay >= s && lv.minutesOfDay < endMin) return 'live';
+      if (s - lv.minutesOfDay > 0 && s - lv.minutesOfDay <= 60) return 'soon';
+      if (lv.minutesOfDay >= endMin) return 'ended';
+      return null;
+    }
+
+    function jumpToLasVegasToday() {
+      const lv = getLasVegasParts(new Date());
+      const exists = SCHEDULE_DATA.some(d => d.dayId === lv.isoDate);
+      if (exists) {
+        selectDay(lv.isoDate);
+      }
+    }
+
+    // =========================================================================
+    // 8. 공통 유틸리티
+    // =========================================================================
+    function getGoogleMapsUrl(location) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location + ', Las Vegas, NV')}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function getAccessMeta(access) {
+      switch (access) {
+        case 'public_talk':
+          return { dot: 'bg-cobalt', text: 'text-cobalt', bg: 'bg-blue-50 border-blue-100' };
+        case 'public':
+          return { dot: 'bg-emerald-600', text: 'text-emerald-700', bg: 'bg-emerald-50 border-emerald-100' };
+        case 'public_private':
+        case 'talk_private':
+        case 'private':
+          return { dot: 'bg-amber-600', text: 'text-amber-800', bg: 'bg-amber-50 border-amber-200/70' };
+        case 'absent':
+          return { dot: 'bg-red-600', text: 'text-red-700', bg: 'bg-red-50 border-red-200/70' };
+        default:
+          return { dot: 'bg-zinc-400', text: 'text-zinc-600', bg: 'bg-zinc-100 border-zinc-200' };
+      }
+    }
+
+    function getScheduleBadgeStyle(badge) {
+      if (badge.includes('겹침') || badge.includes('미확정')) return 'bg-red-50 text-red-700 border-red-200/80';
+      if (badge === '핵심') return 'bg-blue-50 text-cobalt border-blue-200/80';
+      if (badge === '확정') return 'bg-emerald-50 text-emerald-700 border-emerald-200/80';
+      if (badge === '미디어') return 'bg-amber-50 text-amber-800 border-amber-200/80';
+      return 'bg-zinc-100 text-zinc-700 border-zinc-200';
+    }
+
+    // =========================================================================
+    // 9. 탭 전환 및 네비게이션 렌더링
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'mustsee', label: '필수 참관', mobile: '필수', icon: 'star' },
+      { id: 'schedule', label: '일정표 (LV)', mobile: '일정', icon: 'calendar' },
+      { id: 'booths', label: '부스 · 동선', mobile: '부스', icon: 'mapPin' },
+      { id: 'checklist', label: `체크리스트 (${CHECKLIST_DATA.length})`, mobile: '체크', icon: 'checkSquare' },
+      { id: 'guide', label: '전략 · 링크', mobile: '전략', icon: 'compass' },
+    ];
+
+    function initNavigation() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const item = NAV_ITEMS.find(n => n.id === btn.dataset.tab);
+        if (item) btn.innerHTML = `${ICONS[item.icon]}<span>${item.label}</span>`;
+      });
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const item = NAV_ITEMS.find(n => n.id === btn.dataset.tab);
+        if (item) btn.innerHTML = `${ICONS[item.icon]}<span class="text-[10px] font-semibold mt-0.5">${item.mobile}</span>`;
+      });
+      document.getElementById('search-icon-slot').innerHTML = ICONS.search;
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-cobalt text-cobalt transition flex items-center gap-2 whitespace-nowrap'
+          : 'tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-zinc-500 hover:text-ink transition flex items-center gap-2 whitespace-nowrap';
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-md text-cobalt transition'
+          : 'mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-md text-zinc-400 hover:text-ink transition';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 10. 탭 1: 필수 참관 기업 렌더링
+    // =========================================================================
+    function renderMustSeeFilters() {
+      const el = document.getElementById('mustsee-group-filters');
+      const total = MUST_SEE_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+      const tabs = [
+        { id: 'all', label: `전체 (${total})` },
+        { id: 'bigtech', label: `글로벌 빅테크 (${MUST_SEE_GROUPS[0].items.length})` },
+        { id: 'physical_ai', label: `피지컬 AI · 휴머노이드 (${MUST_SEE_GROUPS[1].items.length})` },
+        { id: 'industrial_giants', label: `해외 산업 · 모빌리티 대기업 (${MUST_SEE_GROUPS[2].items.length})` },
+      ];
+      el.innerHTML = tabs.map(t => {
+        const active = selectedMustSeeGroup === t.id;
+        return `
+          <button onclick="selectMustSeeGroup('${t.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+            active
+              ? 'bg-ink text-white border-ink'
+              : 'bg-paper text-zinc-600 hairline hover:text-ink hover:border-zinc-400'
+          }">${t.label}</button>
+        `;
+      }).join('');
+    }
+
+    function selectMustSeeGroup(id) {
+      selectedMustSeeGroup = id;
+      renderMustSeeFilters();
+      renderMustSee();
+    }
+
+    function renderMustSee() {
+      const container = document.getElementById('mustsee-container');
+      const groups = selectedMustSeeGroup === 'all'
+        ? MUST_SEE_GROUPS
+        : MUST_SEE_GROUPS.filter(g => g.id === selectedMustSeeGroup);
+
+      container.innerHTML = groups.map(group => {
+        const items = mustSeePublicOnly
+          ? group.items.filter(i => i.access !== 'private' && i.access !== 'absent')
+          : group.items;
+
+        if (items.length === 0) return '';
+
+        return `
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-2 border-b hairline">
+              <div class="flex items-baseline gap-2.5">
+                <h3 class="text-base font-bold text-ink">${group.title}</h3>
+                <span class="font-mono text-xs text-zinc-400">${items.length}</span>
+              </div>
+              <p class="text-xs text-zinc-500">${group.subtitle}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${items.map(item => {
+                const meta = getAccessMeta(item.access);
+                const isVisited = item.boothId ? !!visitedBooths[item.boothId] : false;
+                const isAbsent = item.access === 'absent';
+                return `
+                  <article class="bg-white border rounded-xl p-4 flex flex-col justify-between gap-3 transition ${
+                    isVisited ? 'border-emerald-300 bg-emerald-50/20' : isAbsent ? 'border-zinc-200 bg-zinc-50/70' : 'hairline hover:border-zinc-300'
+                  }">
+                    <div class="space-y-3">
+                      <!-- 상단: 로고 + 기업명 + 참가 형태 -->
+                      <div class="flex items-start justify-between gap-2.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                          ${renderBrandLogoPair(item.brand, 'lg')}
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                              <h4 class="text-sm font-bold text-ink truncate">${item.name}</h4>
+                              <span class="font-mono text-[10px] font-semibold text-zinc-400 shrink-0">${item.country}</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 mt-1 text-[11px] font-semibold px-2 py-0.5 rounded border ${meta.bg} ${meta.text}">
+                              <span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>${item.accessLabel}
+                            </span>
+                          </div>
+                        </div>
+                        ${item.boothId && !isAbsent ? `
+                          <button onclick="toggleBoothVisited('${item.boothId}')" title="방문 완료 체크" class="shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center transition ${
+                            isVisited
+                              ? 'bg-emerald-600 border-emerald-600 text-white'
+                              : 'bg-white hairline text-zinc-400 hover:border-cobalt hover:text-cobalt'
+                          }">
+                            ${ICONS.check}
+                          </button>
+                        ` : ''}
+                      </div>
+
+                      <!-- 위치 & 발표 시간 (LV 현지시간) -->
+                      <div class="bg-paper/90 border hairline rounded-lg p-2.5 space-y-1.5 text-xs">
+                        <div class="flex items-start gap-1.5 text-ink font-medium">
+                          <span class="text-zinc-400 mt-0.5">${ICONS.pinSm}</span>
+                          <span class="font-mono text-[11px] leading-snug">${item.location}</span>
+                        </div>
+                        ${item.talk ? `
+                          <div class="flex items-start gap-1.5 text-cobalt">
+                            <span class="mt-0.5">${ICONS.clockSm}</span>
+                            <span class="text-[11px] font-medium leading-snug">${item.talk}</span>
+                          </div>
+                        ` : ''}
+                      </div>
+
+                      <!-- 핵심 포인트 -->
+                      <p class="text-xs text-zinc-600 leading-relaxed">${item.focus}</p>
+                    </div>
+
+                    ${!isAbsent ? `
+                      <div class="pt-2.5 border-t hairline flex items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-3">
+                          <button onclick="openBoothInDirectory('${item.name.split(' ')[0].replace(/[^a-zA-Z0-9가-힣]/g, '')}')" class="text-zinc-500 hover:text-ink font-medium transition">
+                            부스 보기
+                          </button>
+                          ${item.talkDay ? `
+                            <button onclick="openTalkDay('${item.talkDay}')" class="text-cobalt hover:underline font-semibold transition">
+                              발표 일정
+                            </button>
+                          ` : ''}
+                        </div>
+                        <a href="${getGoogleMapsUrl(item.mapQuery)}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 font-semibold text-zinc-700 hover:text-cobalt transition">
+                          <span>지도</span>${ICONS.arrowUpRight}
+                        </a>
+                      </div>
+                    ` : ''}
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBoothInDirectory(keyword) {
+      const searchInput = document.getElementById('booth-search');
+      const mapAlias = { '삼성전자': 'Samsung', 'LG전자': 'LG', 'Boston': 'Boston', 'Google': 'Google', 'Amazon': 'Amazon', 'Sony': 'Sony' };
+      const q = mapAlias[keyword] || keyword;
+      boothSearchQuery = q;
+      searchInput.value = q;
+      selectedBoothCategory = '전체';
+      selectedBoothZone = '전체 권역';
+      boothHidePrivate = false;
+      document.getElementById('booth-hide-private').checked = false;
+      renderBoothFilters();
+      renderBooths();
+      switchTab('booths');
+    }
+
+    function openTalkDay(dayId) {
+      selectedDay = dayId;
+      renderDayFilters();
+      renderSchedule();
+      switchTab('schedule');
+    }
+
+    // =========================================================================
+    // 11. 탭 2: 날짜별 일정 (타임라인 UI · 라스베가스 현지시간)
+    // =========================================================================
+    function renderDayFilters() {
+      const bar = document.getElementById('day-filter-bar');
+      const lv = getLasVegasParts(new Date());
+      const days = [{ dayId: 'all', shortLabel: '전체 (6일)' }, ...SCHEDULE_DATA];
+
+      bar.innerHTML = days.map(d => {
+        const active = selectedDay === d.dayId;
+        const isToday = d.dayId === lv.isoDate;
+        return `
+          <button onclick="selectDay('${d.dayId}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition inline-flex items-center gap-1.5 ${
+            active
+              ? 'bg-ink text-white border-ink'
+              : 'bg-white text-zinc-600 hairline hover:text-ink hover:border-zinc-400'
+          }">
+            ${isToday ? `<span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-emerald-600'} live-dot"></span>` : ''}
+            <span>${d.shortLabel}</span>
+            ${isToday ? `<span class="font-mono text-[10px] opacity-80">오늘</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(dayId) {
+      selectedDay = dayId;
+      renderDayFilters();
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById('schedule-container');
+      const lv = getLasVegasParts(new Date());
+      const filteredDays = selectedDay === 'all'
+        ? SCHEDULE_DATA
+        : SCHEDULE_DATA.filter(d => d.dayId === selectedDay);
+
+      container.innerHTML = filteredDays.map(day => {
+        const isToday = day.dayId === lv.isoDate;
+        return `
+          <section class="space-y-3">
+            <!-- 날짜 헤더 -->
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pb-2 border-b hairline">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded ${
+                  isToday ? 'bg-emerald-600 text-white' : 'bg-ink text-white'
+                }">${day.shortLabel}</span>
+                <h2 class="text-base font-bold text-ink">${day.theme}</h2>
+              </div>
+              <span class="font-mono text-xs text-zinc-400">${day.dayId} · PST</span>
+            </div>
+
+            <!-- 간결한 현장 노트 -->
+            <div class="text-xs text-zinc-600 bg-white border-l-2 border-l-amber-500 border-y border-r hairline rounded-r-lg px-3.5 py-2.5 leading-relaxed">
+              ${day.notice}
+            </div>
+
+            <!-- 타임라인 리스트 -->
+            <div class="bg-white border hairline rounded-xl divide-y divide-zinc-200/80 overflow-hidden">
+              ${day.events.map(ev => {
+                const liveState = getEventLiveStatus(day.dayId, ev.start, ev.end);
+                const timeDisplay = ev.end ? `${ev.start} – ${ev.end}` : ev.start;
+                const isEnded = liveState === 'ended';
+                return `
+                  <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-3.5 transition hover:bg-paper/60 ${isEnded ? 'opacity-60' : ''}">
+                    <!-- 라스베가스 현지 시간 열 -->
+                    <div class="sm:w-36 shrink-0 flex sm:flex-col items-center sm:items-start justify-between sm:justify-center gap-1">
+                      <div class="font-mono text-xs font-bold text-ink tabular-nums">${timeDisplay}</div>
+                      <div class="flex items-center gap-1.5">
+                        ${ev.end ? `<span class="font-mono text-[10px] text-zinc-400">LV PST</span>` : ''}
+                        ${liveState === 'live' ? `<span class="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 live-dot"></span>진행 중</span>` : ''}
+                        ${liveState === 'soon' ? `<span class="font-mono text-[10px] font-bold text-cobalt bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">곧 시작</span>` : ''}
+                        ${liveState === 'ended' ? `<span class="font-mono text-[10px] text-zinc-400">종료</span>` : ''}
+                      </div>
+                    </div>
+
+                    <!-- 기업 로고 + 내용 -->
+                    <div class="flex items-start gap-3 flex-1 min-w-0">
+                      ${renderBrandLogoPair(ev.brand, 'md')}
+                      <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-xs font-bold text-zinc-700">${ev.company}</span>
+                          ${ev.badges.map(b => `
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border ${getScheduleBadgeStyle(b)}">${b}</span>
+                          `).join('')}
+                        </div>
+                        <h3 class="text-sm font-bold text-ink leading-snug">${ev.title}</h3>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 pt-0.5">
+                          <span class="inline-flex items-center gap-1">${ICONS.pinSm}<span>${ev.location}</span></span>
+                          <span class="text-zinc-300">·</span>
+                          <span>${ev.focus}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 길찾기 액션 -->
+                    <div class="sm:shrink-0 flex justify-end">
+                      <a href="${getGoogleMapsUrl(ev.location)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border hairline bg-white hover:border-cobalt hover:text-cobalt text-zinc-600 transition">
+                        <span>길찾기</span>${ICONS.arrowUpRight}
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 12. 탭 3: 전체 부스 디렉터리 & 권역별 로고 동선
+    // =========================================================================
+    const BOOTH_CATEGORIES = ['전체', '빅테크', 'Physical AI·로봇', 'AI 반도체·플랫폼', '산업·기업 AI'];
+    const BOOTH_ZONES = ['전체 권역', 'LVCC North Hall', 'LVCC West Hall', 'LVCC Central', 'LVCC South Hall 3', 'Fontainebleau', 'Venetian', '프라이빗·기타'];
+
+    function renderBoothFilters() {
+      document.getElementById('booth-category-filters').innerHTML = BOOTH_CATEGORIES.map(cat => `
+        <button onclick="selectBoothCategory('${cat}')" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-semibold border transition ${
+          selectedBoothCategory === cat
+            ? 'bg-ink text-white border-ink'
+            : 'bg-paper text-zinc-600 hairline hover:text-ink'
+        }">${cat}</button>
+      `).join('');
+
+      document.getElementById('booth-zone-filters').innerHTML = BOOTH_ZONES.map(z => `
+        <button onclick="selectBoothZone('${z}')" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-semibold border transition ${
+          selectedBoothZone === z
+            ? 'bg-cobalt text-white border-cobalt'
+            : 'bg-paper text-zinc-600 hairline hover:text-ink'
+        }">${z}</button>
+      `).join('');
+    }
+
+    function selectBoothCategory(cat) {
+      selectedBoothCategory = cat;
+      renderBoothFilters();
+      renderBooths();
+    }
+
+    function selectBoothZone(zone) {
+      selectedBoothZone = zone;
+      renderBoothFilters();
+      renderBooths();
+    }
+
+    function toggleBoothVisited(id) {
+      visitedBooths[id] = !visitedBooths[id];
+      saveStorage('ces2027_visited_booths', visitedBooths);
+      renderBooths();
+      renderMustSee();
+      showToast(visitedBooths[id] ? '방문 완료로 표시했습니다.' : '방문 체크를 해제했습니다.');
+    }
+
+    function renderBooths() {
+      const grid = document.getElementById('booth-grid');
+      const q = boothSearchQuery.trim().toLowerCase();
+
+      const visitableBooths = BOOTHS_DATA.filter(b => b.access !== 'absent');
+      const visitedTotal = visitableBooths.filter(b => !!visitedBooths[b.id]).length;
+      document.getElementById('booth-visited-count').textContent = `${visitedTotal} / ${visitableBooths.length}`;
+
+      const filtered = BOOTHS_DATA.filter(b => {
+        if (boothHidePrivate && b.access !== 'public') return false;
+        const matchCat = selectedBoothCategory === '전체' || b.categories.includes(selectedBoothCategory);
+        const matchZone = selectedBoothZone === '전체 권역' || b.zone === selectedBoothZone;
+        const matchQuery = !q ||
+          b.company.toLowerCase().includes(q) ||
+          b.booth.toLowerCase().includes(q) ||
+          b.tech.toLowerCase().includes(q) ||
+          b.hall.toLowerCase().includes(q) ||
+          (b.note && b.note.toLowerCase().includes(q));
+        return matchCat && matchZone && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border hairline rounded-xl p-10 text-center text-sm text-zinc-500">
+            조건에 맞는 부스가 없습니다. 검색어나 필터를 초기화해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const isVisited = !!visitedBooths[b.id];
+        const isAbsent = b.access === 'absent';
+        const isPrivate = b.access === 'private';
+
+        return `
+          <div class="bg-white border rounded-xl p-4 flex flex-col justify-between gap-3 transition ${
+            isVisited
+              ? 'border-emerald-300 bg-emerald-50/20'
+              : isAbsent
+              ? 'border-zinc-200 bg-zinc-50/70'
+              : 'hairline hover:border-zinc-300'
+          }">
+            <div class="space-y-3">
+              <!-- 상단 로고 + 기업명 + 체크 -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${renderBrandLogoPair(b.brand, 'md')}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="text-sm font-bold text-ink truncate">${b.company}</h3>
+                      <span class="font-mono text-[10px] font-semibold text-zinc-400 shrink-0">${b.country}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mt-0.5">
+                      ${b.categories.slice(0, 2).map(c => `
+                        <span class="text-[10px] font-medium text-zinc-500 bg-paper border hairline px-1.5 py-0.5 rounded">${c}</span>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+                ${!isAbsent ? `
+                  <button onclick="toggleBoothVisited('${b.id}')" class="shrink-0 px-2 py-1 rounded-md text-[11px] font-semibold border transition inline-flex items-center gap-1 ${
+                    isVisited
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-white text-zinc-600 hairline hover:border-cobalt hover:text-cobalt'
+                  }">
+                    ${isVisited ? `${ICONS.check}<span>완료</span>` : '체크'}
+                  </button>
+                ` : `<span class="text-[10px] font-semibold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded">미참가</span>`}
+              </div>
+
+              <!-- 부스 번호 하이라이트 -->
+              <div class="bg-paper border hairline rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] text-zinc-500 truncate">${b.hall}</div>
+                  <div class="font-mono text-base font-bold tracking-tight truncate ${
+                    isAbsent ? 'text-red-700' : isPrivate ? 'text-amber-700' : 'text-cobalt'
+                  }">${b.booth}</div>
+                </div>
+                ${!isAbsent ? `
+                  <a href="${getGoogleMapsUrl(b.hall)}" target="_blank" rel="noopener noreferrer"
+                    class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white border hairline text-zinc-600 hover:border-cobalt hover:text-cobalt transition">
+                    <span>지도</span>${ICONS.arrowUpRight}
+                  </a>
+                ` : ''}
+              </div>
+
+              <!-- 핵심 기술 -->
+              <p class="text-xs text-zinc-600 leading-relaxed">${b.tech}</p>
+              ${b.note ? `<p class="text-[11px] text-amber-700 font-medium">${b.note}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderZoneSummary() {
+      const container = document.getElementById('zone-summary-grid');
+      container.innerHTML = ZONE_SUMMARY.map(z => `
+        <div class="bg-white border hairline rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div>
+              <h3 class="text-sm font-bold text-ink">${z.zone}</h3>
+              <p class="text-[11px] text-zinc-500">${z.subtitle}</p>
+            </div>
+            <!-- 권역 내 대표 기업 로고 클러스터 -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${z.brands.map(key => {
+                const b = BRANDS[key];
+                return `
+                  <span class="inline-flex items-center gap-1.5 bg-paper border hairline rounded-md pr-2 pl-1 py-0.5">
+                    ${renderBrandLogo(key, 'xs')}
+                    <span class="text-[11px] font-medium text-zinc-700">${b ? b.name.split(' ')[0] : key}</span>
+                  </span>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <a href="${getGoogleMapsUrl(z.mapQuery)}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-xs font-semibold bg-paper hover:bg-ink hover:text-white text-zinc-700 border hairline transition">
+            <span>Google Maps</span>${ICONS.arrowUpRight}
+          </a>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 13. 탭 4: 현장 체크리스트
+    // =========================================================================
+    function updateChecklistProgress() {
+      const total = CHECKLIST_DATA.length;
+      const done = CHECKLIST_DATA.filter(i => !!checklistChecked[i.id]).length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-text').textContent = `${done}/${total}`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+      document.getElementById('checklist-progress-label').textContent = `${done} / ${total} (${pct}%)`;
+
+      const todoCount = total - done;
+      document.querySelector('[data-cfilter="all"]').textContent = `전체 (${total})`;
+      document.querySelector('[data-cfilter="todo"]').textContent = `미완료 (${todoCount})`;
+      document.querySelector('[data-cfilter="done"]').textContent = `완료 (${done})`;
+    }
+
+    function setChecklistFilter(filter) {
+      checklistFilter = filter;
+      document.querySelectorAll('.cfilter-btn').forEach(btn => {
+        const active = btn.dataset.cfilter === filter;
+        btn.className = active
+          ? 'cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-ink text-white transition'
+          : 'cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper text-zinc-600 border hairline hover:text-ink transition';
+      });
+      renderChecklist();
+    }
+
+    function toggleChecklistItem(id) {
+      checklistChecked[id] = !checklistChecked[id];
+      saveStorage('ces2027_checklist_checked', checklistChecked);
+      updateChecklistProgress();
+      renderChecklist();
+    }
+
+    function updateChecklistNote(id, value) {
+      checklistNotes[id] = value;
+      saveStorage('ces2027_checklist_notes', checklistNotes);
+    }
+
+    function handleResetClick() {
+      const btn = document.getElementById('btn-reset-checklist');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = '한 번 더 눌러 초기화 (메모 유지)';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-300 bg-red-600 text-white transition';
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(() => {
+          resetArmed = false;
+          btn.textContent = '체크 초기화';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border hairline text-zinc-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition';
+        }, 3500);
+        return;
+      }
+      resetArmed = false;
+      clearTimeout(resetArmTimer);
+      checklistChecked = {};
+      saveStorage('ces2027_checklist_checked', checklistChecked);
+      btn.textContent = '체크 초기화';
+      btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border hairline text-zinc-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition';
+      updateChecklistProgress();
+      renderChecklist();
+      showToast('체크 상태가 초기화되었습니다.');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const filtered = CHECKLIST_DATA.filter(item => {
+        const isDone = !!checklistChecked[item.id];
+        if (checklistFilter === 'done') return isDone;
+        if (checklistFilter === 'todo') return !isDone;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm text-zinc-500">해당 상태의 항목이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isDone = !!checklistChecked[item.id];
+        const noteVal = checklistNotes[item.id] || '';
+        return `
+          <div class="p-4 transition ${isDone ? 'bg-emerald-50/25' : 'bg-white'}">
+            <div class="flex items-start gap-3">
+              <button onclick="toggleChecklistItem('${item.id}')" aria-label="완료 체크"
+                class="mt-1 w-5 h-5 rounded border flex items-center justify-center shrink-0 transition ${
+                  isDone
+                    ? 'bg-emerald-600 border-emerald-600 text-white'
+                    : 'bg-white border-zinc-300 hover:border-cobalt text-transparent'
+                }">
+                ${ICONS.check}
+              </button>
+
+              ${renderBrandLogoPair(item.brand, 'sm')}
+
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="font-mono text-[11px] font-semibold text-cobalt tabular-nums">${item.date}</span>
+                  <span class="text-xs font-bold text-ink">${item.company}</span>
+                </div>
+                <div class="text-sm font-semibold ${isDone ? 'line-through text-zinc-400' : 'text-ink'}">${item.title}</div>
+                <div class="text-xs text-zinc-500">${item.sub}</div>
+                <input
+                  type="text"
+                  value="${noteVal.replace(/"/g, '&quot;')}"
+                  oninput="updateChecklistNote('${item.id}', this.value)"
+                  placeholder="현장 메모 입력..."
+                  class="w-full bg-transparent border-b border-zinc-200 focus:border-cobalt py-1 text-xs text-zinc-700 placeholder-zinc-400 outline-none transition"
+                />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 14. 탭 5: 관람 전략 & 공식 링크 렌더링
+    // =========================================================================
+    function renderGuideTab() {
+      document.getElementById('pillars-grid').innerHTML = OBSERVATION_PILLARS.map(p => `
+        <div class="bg-white border hairline rounded-xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-1.5">
+            <span class="font-mono text-[11px] font-bold text-cobalt">${p.num} · ${p.title}</span>
+            <p class="text-sm font-bold text-ink leading-snug">${p.question}</p>
+          </div>
+          <div class="pt-3 border-t hairline flex flex-wrap gap-1.5">
+            ${p.brands.map(k => {
+              const b = BRANDS[k];
+              return `
+                <span class="inline-flex items-center gap-1.5 bg-paper border hairline rounded-md pr-2 pl-1 py-0.5">
+                  ${renderBrandLogo(k, 'xs')}
+                  <span class="text-[11px] font-medium text-zinc-700">${b ? b.name.split(' ')[0] : k}</span>
+                </span>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('official-links-grid').innerHTML = OFFICIAL_LINKS.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+          class="px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-paper transition group">
+          <div>
+            <div class="text-sm font-semibold text-ink group-hover:text-cobalt transition">${l.title}</div>
+            <div class="text-xs font-mono text-zinc-400 mt-0.5">${l.sub}</div>
+          </div>
+          <span class="text-zinc-400 group-hover:text-cobalt transition">${ICONS.arrowUpRight}</span>
+        </a>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 15. 초기화
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initNavigation();
+      updateLasVegasClock();
+      setInterval(updateLasVegasClock, 1000);
+
+      document.getElementById('mustsee-public-only').addEventListener('change', (e) => {
+        mustSeePublicOnly = e.target.checked;
+        renderMustSee();
+      });
+
+      document.getElementById('booth-search').addEventListener('input', (e) => {
+        boothSearchQuery = e.target.value;
+        renderBooths();
+      });
+
+      document.getElementById('booth-hide-private').addEventListener('change', (e) => {
+        boothHidePrivate = e.target.checked;
+        renderBooths();
+      });
+
+      renderMustSeeFilters();
+      renderMustSee();
+      renderDayFilters();
+      renderSchedule();
+      renderBoothFilters();
+      renderBooths();
+      renderZoneSummary();
+      updateChecklistProgress();
+      setChecklistFilter('all');
+      renderGuideTab();
+      switchTab('mustsee');
+    });
+  </script>
+</body>
+</html>
